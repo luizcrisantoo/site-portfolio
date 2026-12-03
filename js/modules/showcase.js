@@ -24,6 +24,9 @@ const ShowcaseModule = (function () {
     var counters = document.querySelectorAll('[data-count]');
     if (!counters.length) return;
 
+    // O valor real já vem no HTML; a contagem é só efeito visual.
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     var animated = false;
 
     function animateCounters() {
