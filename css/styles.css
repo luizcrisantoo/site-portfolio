@@ -1407,15 +1407,6 @@ h1, h2, h3, h4 {
   color: var(--color-text-muted);
 }
 
-/* Marca visual de conteúdo pendente: precisa sumir antes do merge */
-.lp-placeholder {
-  background: rgba(250, 204, 21, 0.12);
-  color: #facc15;
-  outline: 1px dashed #facc15;
-  padding: 0 var(--space-xs);
-  border-radius: 4px;
-}
-
 @media (min-width: 768px) {
   .lp-cases,
   .lp-includes {
