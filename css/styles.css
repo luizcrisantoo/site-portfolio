@@ -1942,3 +1942,8 @@ main:focus {
   align-items: center;
   min-height: 44px;
 }
+
+/* Revisão do Murilo no PR #5: âncoras não ficam embaixo do header fixo */
+section[id] {
+  scroll-margin-top: 80px;
+}
