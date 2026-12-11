@@ -16,25 +16,68 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://www.devluizcrisanto.com.br/sites-para-clinicas/">
-  <meta property="og:image" content="https://www.devluizcrisanto.com.br/assets/images/og-image.jpg">
+  <meta property="og:image" content="https://www.devluizcrisanto.com.br/assets/images/og-clinicas.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Luiz Crisanto | Sites Profissionais">
+  <meta property="og:image:alt" content="Sites para clínicas e consultórios em Recife, por Luiz Crisanto">
+
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Site para clínica e consultório em Recife | Luiz Crisanto">
+  <meta name="twitter:description" content="Domínio próprio, agendamento pelo WhatsApp e presença no Google. Veja 6 projetos de saúde.">
+  <meta name="twitter:image" content="https://www.devluizcrisanto.com.br/assets/images/og-clinicas.jpg">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Fonts (servidas pelo próprio site) -->
+  <link rel="preload" href="/assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
 
+  <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://www.devluizcrisanto.com.br/sites-para-clinicas/#servico",
+        "name": "Site para clínica e consultório em Recife",
+        "serviceType": "Criação de site para clínicas e consultórios",
+        "description": "Site próprio para clínica ou consultório, com domínio próprio, agendamento pelo WhatsApp e presença no Google.",
+        "url": "https://www.devluizcrisanto.com.br/sites-para-clinicas/",
+        "areaServed": { "@type": "City", "name": "Recife" },
+        "provider": {
+          "@type": "ProfessionalService",
+          "@id": "https://www.devluizcrisanto.com.br/#servico",
+          "name": "Luiz Crisanto | Sites Profissionais",
+          "url": "https://www.devluizcrisanto.com.br/",
+          "telephone": "+55 81 99808-0009",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Recife",
+            "addressRegion": "PE",
+            "addressCountry": "BR"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.devluizcrisanto.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Sites para clínicas", "item": "https://www.devluizcrisanto.com.br/sites-para-clinicas/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a href="#main" class="skip-link">Pular para o conteúdo</a>
 
   <header class="header" id="header">
     <div class="container header__inner">
@@ -56,7 +99,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
 
   <!-- HERO -->
   <section class="hero lp-hero" id="topo">
@@ -99,7 +142,7 @@
       <div class="lp-cases">
 
         <article class="project-card reveal">
-          <img src="/assets/images/clifor-after.webp" alt="Site da Clínica Ortopédica de Olinda (Clifor)" class="lp-case__img" loading="lazy" width="1600" height="1000">
+          <img src="/assets/images/clifor-after.webp" srcset="/assets/images/clifor-after-800w.webp 800w, /assets/images/clifor-after.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, calc(100vw - 48px)" alt="Site da Clínica Ortopédica de Olinda (Clifor)" class="lp-case__img" loading="lazy" width="1600" height="1000">
           <div class="project-card__body">
             <span class="project-card__tag">Olinda</span>
             <h3 class="project-card__title">Clínica Ortopédica de Olinda (Clifor)</h3>
@@ -112,7 +155,7 @@
         </article>
 
         <article class="project-card reveal">
-          <img src="/assets/images/novolar-after.webp" alt="Site do Novo Lar Geriátrico" class="lp-case__img" loading="lazy" width="1600" height="1000">
+          <img src="/assets/images/novolar-after.webp" srcset="/assets/images/novolar-after-800w.webp 800w, /assets/images/novolar-after.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, calc(100vw - 48px)" alt="Site do Novo Lar Geriátrico" class="lp-case__img" loading="lazy" width="1600" height="1000">
           <div class="project-card__body">
             <span class="project-card__tag">Cuidado de idosos</span>
             <h3 class="project-card__title">Novo Lar Geriátrico</h3>
@@ -126,7 +169,7 @@
         </article>
 
         <article class="project-card reveal">
-          <img src="/assets/images/ortopedica-after.webp" alt="Site da Clínica Ortopédica do Recife" class="lp-case__img" loading="lazy" width="1600" height="1000">
+          <img src="/assets/images/ortopedica-after.webp" srcset="/assets/images/ortopedica-after-800w.webp 800w, /assets/images/ortopedica-after.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, calc(100vw - 48px)" alt="Site da Clínica Ortopédica do Recife" class="lp-case__img" loading="lazy" width="1600" height="1000">
           <div class="project-card__body">
             <span class="project-card__tag">Recife</span>
             <h3 class="project-card__title">Clínica Ortopédica do Recife</h3>
@@ -139,7 +182,7 @@
         </article>
 
         <article class="project-card reveal">
-          <img src="/assets/images/drmarco-after.webp" alt="Site da Angiocenter, clínica de angiologia em Teresina" class="lp-case__img" loading="lazy" width="1600" height="1000">
+          <img src="/assets/images/drmarco-after.webp" srcset="/assets/images/drmarco-after-800w.webp 800w, /assets/images/drmarco-after.webp 1440w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, calc(100vw - 48px)" alt="Site da Angiocenter, clínica de angiologia em Teresina" class="lp-case__img" loading="lazy" width="1600" height="1000">
           <div class="project-card__body">
             <span class="project-card__tag">Teresina</span>
             <h3 class="project-card__title">Angiocenter</h3>
@@ -152,7 +195,7 @@
         </article>
 
         <article class="project-card reveal">
-          <img src="/assets/images/drmarcelo-after.webp" alt="Site do Dr. Marcelo Crisanto, cirurgião da mão em Recife" class="lp-case__img" loading="lazy" width="1600" height="1000">
+          <img src="/assets/images/drmarcelo-after.webp" srcset="/assets/images/drmarcelo-after-800w.webp 800w, /assets/images/drmarcelo-after.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, calc(100vw - 48px)" alt="Site do Dr. Marcelo Crisanto, cirurgião da mão em Recife" class="lp-case__img" loading="lazy" width="1600" height="1000">
           <div class="project-card__body">
             <span class="project-card__tag">Recife</span>
             <h3 class="project-card__title">Dr. Marcelo Crisanto</h3>
@@ -165,7 +208,7 @@
         </article>
 
         <article class="project-card reveal">
-          <img src="/assets/images/drmarcio-after.webp" alt="Site do Dr. Marcio Crisanto, ortopedista em Recife" class="lp-case__img" loading="lazy" width="1600" height="1000">
+          <img src="/assets/images/drmarcio-after.webp" srcset="/assets/images/drmarcio-after-800w.webp 800w, /assets/images/drmarcio-after.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, calc(100vw - 48px)" alt="Site do Dr. Marcio Crisanto, ortopedista em Recife" class="lp-case__img" loading="lazy" width="1600" height="1000">
           <div class="project-card__body">
             <span class="project-card__tag">Recife</span>
             <h3 class="project-card__title">Dr. Marcio Crisanto</h3>

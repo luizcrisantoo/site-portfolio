@@ -15,6 +15,14 @@ const ContactModule = (function () {
     const form = document.getElementById('contactForm');
     const modal = document.getElementById('modal');
     const submitBtn = document.getElementById('contactSubmit');
+    const statusEl = document.getElementById('contactStatus');
+
+    // Mensagem anunciada pelo leitor de tela (role="status")
+    function setStatus(text, isError) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.classList.toggle('contact__status--error', !!isError);
+    }
 
     if (!form || !modal) return;
 
@@ -39,6 +47,7 @@ const ContactModule = (function () {
       // Desabilitar botão durante envio
       submitBtn.disabled = true;
       submitBtn.textContent = 'Enviando...';
+      setStatus('Enviando sua mensagem...');
 
       fetch(FORMSUBMIT_URL, {
         method: 'POST',
@@ -56,13 +65,14 @@ const ContactModule = (function () {
       .then(function (result) {
         if (result.body.success || result.status === 200) {
           form.reset();
+          setStatus('Mensagem enviada. Vou responder em breve.');
           openModal(modal);
         } else {
           throw new Error('Erro no envio');
         }
       })
       .catch(function () {
-        alert('Ocorreu um erro ao enviar. Tente novamente ou entre em contato pelo e-mail.');
+        setStatus('Não foi possível enviar agora. Tente de novo ou fale comigo pelo WhatsApp ou e-mail.', true);
       })
       .finally(function () {
         submitBtn.disabled = false;
@@ -90,12 +100,17 @@ const ContactModule = (function () {
     modal.classList.add('modal--open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    var btn = modal.querySelector('.modal__btn');
+    if (btn) setTimeout(function () { btn.focus(); }, 50);
   }
 
   function closeModal(modal) {
     modal.classList.remove('modal--open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    // Devolve o foco ao formulário para quem navega pelo teclado
+    var submit = document.getElementById('contactSubmit');
+    if (submit) submit.focus();
   }
 
   return { init: init };

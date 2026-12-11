@@ -13,7 +13,7 @@
    ✅ e.preventDefault() no touchmove { passive: false } do container
    ✅ Classe --dragging para feedback visual durante arraste
    ✅ Handle 44px (touch target mínimo Apple/Google)
-   ✅ Funciona com teclado (setas) via input range nativo
+   ✅ Teclado: setas de 5 em 5, Page Up/Down de 10, Home/End; aria-valuetext
    ✅ overscroll-behavior: contain no body durante arraste (anti pull-to-refresh)
    ========================================================================== */
 
@@ -38,9 +38,35 @@ const SliderModule = (function () {
       handle.style.left   = percent + '%';
     }
 
+    // ── Texto lido pelo leitor de tela (Antes à esquerda, Depois à direita) ──
+    function updateValueText(value) {
+      const v = Math.round(value);
+      range.setAttribute('aria-valuetext', v + '% antes, ' + (100 - v) + '% depois');
+    }
+
     // ── Input event (funciona com mouse, touch e teclado) ──
     range.addEventListener('input', function () {
       updateSlider(this.value);
+      updateValueText(this.value);
+    });
+
+    // ── Teclado: setas andam de 5 em 5, Page Up/Down de 10, Home/End vão às pontas ──
+    range.addEventListener('keydown', function (e) {
+      const current = Number(range.value);
+      let next = null;
+      switch (e.key) {
+        case 'ArrowLeft': case 'ArrowDown': next = current - 5; break;
+        case 'ArrowRight': case 'ArrowUp': next = current + 5; break;
+        case 'PageDown': next = current - 10; break;
+        case 'PageUp': next = current + 10; break;
+        case 'Home': next = 0; break;
+        case 'End': next = 100; break;
+        default: return;
+      }
+      e.preventDefault();
+      range.value = Math.max(0, Math.min(100, next));
+      updateSlider(range.value);
+      updateValueText(range.value);
     });
 
     // ── Início do arraste ──
@@ -77,6 +103,7 @@ const SliderModule = (function () {
 
     // Inicializar na posição 50%
     updateSlider(50);
+    updateValueText(50);
   }
 
   function init() {

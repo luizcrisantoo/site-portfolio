@@ -3,7 +3,7 @@
    Organização: Reset → Base → Header → Hero → Seções → Footer → Utilitários → MQ
    ========================================================================== */
 
-@import url('variables.css');
+/* variables.css é carregado em paralelo pelo HTML (antes vinha por @import, em série) */
 
 /* ── 1. RESET / BASE ──────────────────────────────────────────────────────── */
 
@@ -23,7 +23,7 @@ html {
 body {
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
@@ -121,9 +121,7 @@ h1, h2, h3, h4 {
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(10, 10, 15, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(10, 10, 15, 0.96); /* fundo quase sólido no lugar do desfoque: desfoque custa caro no celular */
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition-base);
 }
@@ -682,9 +680,7 @@ h1, h2, h3, h4 {
   top: var(--space-md);
   left: var(--space-md);
   z-index: 3;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.72);
   color: #fff;
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--border-radius-sm);
@@ -705,6 +701,7 @@ h1, h2, h3, h4 {
 /* ── 5d. SHOWCASE GALLERY (marquee 3D) ───────────────────────────────────── */
 
 .showcase {
+  position: relative;
   padding: var(--space-2xl) 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -731,6 +728,42 @@ h1, h2, h3, h4 {
   transform: scale(1.05) translateY(-4px);
   border-color: var(--color-accent);
   box-shadow: var(--shadow-glow);
+}
+
+.showcase--paused .showcase__track {
+  animation-play-state: paused !important;
+}
+
+.showcase__pause {
+  position: absolute;
+  right: 10%;
+  bottom: 2px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.showcase__pause:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-light);
+}
+
+.showcase__play-icon,
+.showcase--paused .showcase__pause-icon {
+  display: none;
+}
+
+.showcase--paused .showcase__play-icon {
+  display: block;
 }
 
 @keyframes showcase-scroll {
@@ -847,8 +880,9 @@ h1, h2, h3, h4 {
 
 .timeline-item__desc {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  line-height: 1.8;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  max-width: 70ch;
 }
 
 /* ── 6b. CTA — CHAMADA PARA AÇÃO ─────────────────────────────────────────── */
@@ -1097,9 +1131,7 @@ a.contact__item-value {
 .modal__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.8);
   cursor: pointer;
 }
 
@@ -1510,4 +1542,86 @@ a.contact__item-value {
   .lp-cases {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* Campo-armadilha anti-spam do formulário (fora da tela; sem estilo inline por causa da CSP) */
+.contact__honey { display: none !important; }
+
+/* ── Link para pular a navegação (aparece ao receber foco pelo teclado) ── */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-md);
+  z-index: 3000;
+  padding: 12px 20px;
+  background: var(--color-accent);
+  color: #0a0a0f;
+  font-weight: 700;
+  border-radius: var(--border-radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ── Movimento reduzido: respeita a preferência do sistema ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Galeria vira uma faixa rolável, sem cópias e sem botão de pausa */
+  .showcase {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .showcase__track {
+    animation: none;
+    padding: 0 var(--space-lg);
+  }
+
+  .showcase__img[aria-hidden="true"],
+  .showcase__pause {
+    display: none;
+  }
+
+  .hero__signal-dot {
+    animation: none;
+  }
+}
+
+/* Status do formulário (anunciado pelo leitor de tela) */
+.contact__status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-accent-light);
+}
+
+.contact__status:empty {
+  min-height: 0;
+}
+
+.contact__status--error {
+  color: #fca5a5;
 }

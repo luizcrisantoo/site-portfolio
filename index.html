@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://www.devluizcrisanto.com.br/">
-  <meta property="og:image" content="https://www.devluizcrisanto.com.br/assets/images/og-image.jpg">
+  <meta property="og:image" content="https://www.devluizcrisanto.com.br/assets/images/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Luiz Crisanto |Sites Profissionais">
@@ -21,17 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Luiz Crisanto |Sites Profissionais para Negócios">
   <meta name="twitter:description" content="11 projetos entregues em saúde, gastronomia, e-commerce e tecnologia. Domínio próprio, agendamento online e visibilidade no Google.">
-  <meta name="twitter:image" content="https://www.devluizcrisanto.com.br/assets/images/og-image.jpg">
-
-  <!--
-    Headers de segurança (configurar no servidor / Vercel / Netlify):
-    Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://api.fontshare.com; font-src https://fonts.gstatic.com https://cdn.fontshare.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co
-    X-Frame-Options: DENY
-    X-Content-Type-Options: nosniff
-    Referrer-Policy: strict-origin-when-cross-origin
-    Permissions-Policy: camera=(), microphone=(), geolocation=()
-    Strict-Transport-Security: max-age=31536000; includeSubDomains
-  -->
+  <meta name="twitter:image" content="https://www.devluizcrisanto.com.br/assets/images/og-home.jpg">
 
   <title>Luiz Crisanto | Sites Profissionais para Negócios em Recife</title>
   <link rel="canonical" href="https://www.devluizcrisanto.com.br/">
@@ -40,43 +30,65 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Fonts (servidas pelo próprio site) -->
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- CSS -->
-  <link rel="preload" href="css/styles.css" as="style">
+  <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Luiz Eduardo Cajueiro Crisanto",
-    "alternateName": "Luiz Crisanto",
-    "url": "https://www.devluizcrisanto.com.br",
-    "image": "https://www.devluizcrisanto.com.br/assets/images/profile.webp",
-    "jobTitle": "Criador de Sites Profissionais",
-    "description": "Sites profissionais para negócios locais. 11 projetos entregues em saúde, gastronomia, e-commerce e tecnologia.",
-    "knowsAbout": ["Sites Profissionais", "Presença Digital", "Agendamento Online", "Domínio Próprio", "Visibilidade no Google", "Sites para Restaurantes", "Sites para Clínicas", "E-commerce", "Loja Online"],
-    "sameAs": [
-      "https://www.linkedin.com/in/luizcrisanto/",
-      "https://github.com/luizcrisantoo"
-    ],
-    "email": "mailto:luiz.crisanto@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "BR",
-      "addressRegion": "PE"
-    }
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.devluizcrisanto.com.br/#luiz",
+        "name": "Luiz Eduardo Cajueiro Crisanto",
+        "alternateName": "Luiz Crisanto",
+        "url": "https://www.devluizcrisanto.com.br/",
+        "image": "https://www.devluizcrisanto.com.br/assets/images/profile.webp",
+        "jobTitle": "Criador de Sites Profissionais",
+        "description": "Sites profissionais para negócios locais. 11 projetos entregues em saúde, gastronomia, e-commerce e tecnologia.",
+        "knowsAbout": ["Sites Profissionais", "Presença Digital", "Agendamento Online", "Domínio Próprio", "Visibilidade no Google", "Sites para Restaurantes", "Sites para Clínicas", "E-commerce", "Loja Online"],
+        "sameAs": [
+          "https://www.linkedin.com/in/luizcrisanto/",
+          "https://github.com/luizcrisantoo"
+        ],
+        "email": "mailto:luiz.crisanto@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Recife",
+          "addressRegion": "PE",
+          "addressCountry": "BR"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.devluizcrisanto.com.br/#servico",
+        "name": "Luiz Crisanto | Sites Profissionais",
+        "url": "https://www.devluizcrisanto.com.br/",
+        "image": "https://www.devluizcrisanto.com.br/assets/images/og-home.jpg",
+        "description": "Criação de sites profissionais para clínicas, restaurantes e negócios locais, com domínio próprio, agendamento pelo WhatsApp e presença no Google.",
+        "telephone": "+55 81 99808-0009",
+        "email": "luiz.crisanto@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Recife",
+          "addressRegion": "PE",
+          "addressCountry": "BR"
+        },
+        "areaServed": { "@type": "City", "name": "Recife" },
+        "founder": { "@id": "https://www.devluizcrisanto.com.br/#luiz" }
+      }
+    ]
   }
   </script>
 </head>
 <body>
+  <a href="#main" class="skip-link">Pular para o conteúdo</a>
 
   <!-- ════════════════════════════════════════════════════════════════════════
        HEADER / NAVEGAÇÃO
@@ -102,7 +114,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
 
   <!-- ════════════════════════════════════════════════════════════════════════
        HERO
@@ -145,6 +157,8 @@
           width="320"
           height="320"
           loading="eager"
+          fetchpriority="high"
+          decoding="async"
         >
       </div>
     </div>
@@ -154,30 +168,34 @@
        SHOWCASE — Galeria 3D de projetos
        ════════════════════════════════════════════════════════════════════════ -->
   <section class="showcase" aria-label="Galeria de projetos">
+    <button type="button" class="showcase__pause" aria-pressed="false" aria-label="Pausar a galeria em movimento">
+      <svg class="showcase__pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="showcase__play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
     <div class="showcase__track">
-      <img src="assets/images/clifor-after.webp" alt="Clínica Ortopédica de Olinda (Clifor)" class="showcase__img" loading="lazy">
-      <img src="assets/images/novolar-after.webp" alt="Novo Lar Geriátrico" class="showcase__img" loading="lazy">
-      <img src="assets/images/ortopedica-after.webp" alt="Clínica Ortopédica do Recife" class="showcase__img" loading="lazy">
-      <img src="assets/images/drmarco-after.webp" alt="Angiocenter" class="showcase__img" loading="lazy">
-      <img src="assets/images/drmarcelo-after.webp" alt="Dr. Marcelo Crisanto" class="showcase__img" loading="lazy">
-      <img src="assets/images/furetti-after.webp" alt="Furetti Cucina" class="showcase__img" loading="lazy">
-      <img src="assets/images/donchingon-after.webp" alt="Don Chingón" class="showcase__img" loading="lazy">
-      <img src="assets/images/benta-after.webp" alt="Benta Brigaderia" class="showcase__img" loading="lazy">
-      <img src="assets/images/suplementos-after.webp" alt="Suplementos Express" class="showcase__img" loading="lazy">
-      <img src="assets/images/drmarcio-after.webp" alt="Dr. Marcio Crisanto" class="showcase__img" loading="lazy">
-      <img src="assets/images/constante-after.webp" alt="Constante" class="showcase__img" loading="lazy">
+      <img src="assets/images/clifor-after.webp" srcset="assets/images/clifor-after-800w.webp 800w, assets/images/clifor-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Clínica Ortopédica de Olinda (Clifor)" class="showcase__img" loading="lazy" width="1600" height="1000">
+      <img src="assets/images/novolar-after.webp" srcset="assets/images/novolar-after-800w.webp 800w, assets/images/novolar-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Novo Lar Geriátrico" class="showcase__img" loading="lazy" width="1600" height="1000">
+      <img src="assets/images/ortopedica-after.webp" srcset="assets/images/ortopedica-after-800w.webp 800w, assets/images/ortopedica-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Clínica Ortopédica do Recife" class="showcase__img" loading="lazy" width="1600" height="1000">
+      <img src="assets/images/drmarco-after.webp" srcset="assets/images/drmarco-after-800w.webp 800w, assets/images/drmarco-after.webp 1440w" sizes="(min-width: 768px) 380px, 320px" alt="Angiocenter" class="showcase__img" loading="lazy" width="1440" height="900">
+      <img src="assets/images/drmarcelo-after.webp" srcset="assets/images/drmarcelo-after-800w.webp 800w, assets/images/drmarcelo-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Dr. Marcelo Crisanto" class="showcase__img" loading="lazy" width="1600" height="1000">
+      <img src="assets/images/furetti-after.webp" srcset="assets/images/furetti-after-800w.webp 800w, assets/images/furetti-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Furetti Cucina" class="showcase__img" loading="lazy" width="1600" height="1000">
+      <img src="assets/images/donchingon-after.webp" srcset="assets/images/donchingon-after-800w.webp 800w, assets/images/donchingon-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Don Chingón" class="showcase__img" loading="lazy" width="1600" height="1000">
+      <img src="assets/images/benta-after.webp" srcset="assets/images/benta-after-800w.webp 800w, assets/images/benta-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Benta Brigaderia" class="showcase__img" loading="lazy" width="1600" height="1000">
+      <img src="assets/images/suplementos-after.webp" srcset="assets/images/suplementos-after-800w.webp 800w, assets/images/suplementos-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Suplementos Express" class="showcase__img" loading="lazy" width="1600" height="1000">
+      <img src="assets/images/drmarcio-after.webp" srcset="assets/images/drmarcio-after-800w.webp 800w, assets/images/drmarcio-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Dr. Marcio Crisanto" class="showcase__img" loading="lazy" width="1600" height="1000">
+      <img src="assets/images/constante-after.webp" srcset="assets/images/constante-after-800w.webp 800w, assets/images/constante-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="Constante" class="showcase__img" loading="lazy" width="1600" height="1000">
       <!-- Duplicados para loop infinito -->
-      <img src="assets/images/clifor-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/novolar-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/ortopedica-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/drmarco-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/drmarcelo-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/furetti-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/donchingon-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/benta-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/suplementos-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/drmarcio-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
-      <img src="assets/images/constante-after.webp" alt="" class="showcase__img" loading="lazy" aria-hidden="true">
+      <img src="assets/images/clifor-after.webp" srcset="assets/images/clifor-after-800w.webp 800w, assets/images/clifor-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
+      <img src="assets/images/novolar-after.webp" srcset="assets/images/novolar-after-800w.webp 800w, assets/images/novolar-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
+      <img src="assets/images/ortopedica-after.webp" srcset="assets/images/ortopedica-after-800w.webp 800w, assets/images/ortopedica-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
+      <img src="assets/images/drmarco-after.webp" srcset="assets/images/drmarco-after-800w.webp 800w, assets/images/drmarco-after.webp 1440w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1440" height="900">
+      <img src="assets/images/drmarcelo-after.webp" srcset="assets/images/drmarcelo-after-800w.webp 800w, assets/images/drmarcelo-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
+      <img src="assets/images/furetti-after.webp" srcset="assets/images/furetti-after-800w.webp 800w, assets/images/furetti-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
+      <img src="assets/images/donchingon-after.webp" srcset="assets/images/donchingon-after-800w.webp 800w, assets/images/donchingon-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
+      <img src="assets/images/benta-after.webp" srcset="assets/images/benta-after-800w.webp 800w, assets/images/benta-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
+      <img src="assets/images/suplementos-after.webp" srcset="assets/images/suplementos-after-800w.webp 800w, assets/images/suplementos-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
+      <img src="assets/images/drmarcio-after.webp" srcset="assets/images/drmarcio-after-800w.webp 800w, assets/images/drmarcio-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
+      <img src="assets/images/constante-after.webp" srcset="assets/images/constante-after-800w.webp 800w, assets/images/constante-after.webp 1600w" sizes="(min-width: 768px) 380px, 320px" alt="" class="showcase__img" loading="lazy" aria-hidden="true" width="1600" height="1000">
     </div>
   </section>
 
@@ -241,16 +259,16 @@
         <article class="project-card reveal" data-category="saude">
           <div class="project-card__slider" data-slider>
             <img
-              src="assets/images/clifor-before.webp"
+              src="assets/images/clifor-before.webp" srcset="assets/images/clifor-before-800w.webp 800w, assets/images/clifor-before.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Clínica Ortopédica de Olinda (Clifor), antes do site"
               class="project-card__img project-card__img--before"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <img
-              src="assets/images/clifor-after.webp"
+              src="assets/images/clifor-after.webp" srcset="assets/images/clifor-after-800w.webp 800w, assets/images/clifor-after.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Clínica Ortopédica de Olinda (Clifor), site atual"
               class="project-card__img project-card__img--after"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <span class="project-card__label project-card__label--before">Antes</span>
             <span class="project-card__label project-card__label--after">Depois</span>
@@ -298,16 +316,16 @@
         <article class="project-card reveal" data-category="saude">
           <div class="project-card__slider" data-slider>
             <img
-              src="assets/images/novolar-before.webp"
+              src="assets/images/novolar-before.webp" srcset="assets/images/novolar-before-800w.webp 800w, assets/images/novolar-before.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Novo Lar Geriátrico - sem presença digital"
               class="project-card__img project-card__img--before"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <img
-              src="assets/images/novolar-after.webp"
+              src="assets/images/novolar-after.webp" srcset="assets/images/novolar-after-800w.webp 800w, assets/images/novolar-after.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Novo Lar Geriátrico - site institucional novo"
               class="project-card__img project-card__img--after"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <span class="project-card__label project-card__label--before">Antes</span>
             <span class="project-card__label project-card__label--after">Depois</span>
@@ -354,16 +372,16 @@
         <article class="project-card reveal" data-category="saude">
           <div class="project-card__slider" data-slider>
             <img
-              src="assets/images/ortopedica-before.webp"
+              src="assets/images/ortopedica-before.webp" srcset="assets/images/ortopedica-before-800w.webp 800w, assets/images/ortopedica-before.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Clínica Ortopédica do Recife - apenas Google Business"
               class="project-card__img project-card__img--before"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <img
-              src="assets/images/ortopedica-after.webp"
+              src="assets/images/ortopedica-after.webp" srcset="assets/images/ortopedica-after-800w.webp 800w, assets/images/ortopedica-after.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Clínica Ortopédica do Recife - site profissional"
               class="project-card__img project-card__img--after"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <span class="project-card__label project-card__label--before">Antes</span>
             <span class="project-card__label project-card__label--after">Depois</span>
@@ -411,16 +429,16 @@
         <article class="project-card reveal" data-category="saude">
           <div class="project-card__slider" data-slider>
             <img
-              src="assets/images/drmarco-before.webp"
+              src="assets/images/drmarco-before.webp" srcset="assets/images/drmarco-before-800w.webp 800w, assets/images/drmarco-before.webp 1440w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Angiocenter - apenas Google Business"
               class="project-card__img project-card__img--before"
-              loading="lazy"
+              loading="lazy" width="1440" height="900"
             >
             <img
-              src="assets/images/drmarco-after.webp"
+              src="assets/images/drmarco-after.webp" srcset="assets/images/drmarco-after-800w.webp 800w, assets/images/drmarco-after.webp 1440w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Angiocenter - site profissional"
               class="project-card__img project-card__img--after"
-              loading="lazy"
+              loading="lazy" width="1440" height="900"
             >
             <span class="project-card__label project-card__label--before">Antes</span>
             <span class="project-card__label project-card__label--after">Depois</span>
@@ -468,16 +486,16 @@
         <article class="project-card reveal" data-category="saude">
           <div class="project-card__slider" data-slider>
             <img
-              src="assets/images/drmarcelo-before.webp"
+              src="assets/images/drmarcelo-before.webp" srcset="assets/images/drmarcelo-before-800w.webp 800w, assets/images/drmarcelo-before.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Dr. Marcelo Crisanto - sem site profissional"
               class="project-card__img project-card__img--before"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <img
-              src="assets/images/drmarcelo-after.webp"
+              src="assets/images/drmarcelo-after.webp" srcset="assets/images/drmarcelo-after-800w.webp 800w, assets/images/drmarcelo-after.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Dr. Marcelo Crisanto - site profissional com agendamento"
               class="project-card__img project-card__img--after"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <span class="project-card__label project-card__label--before">Antes</span>
             <span class="project-card__label project-card__label--after">Depois</span>
@@ -525,16 +543,16 @@
         <article class="project-card reveal" data-category="gastronomia">
           <div class="project-card__slider" data-slider>
             <img
-              src="assets/images/furetti-before.webp"
+              src="assets/images/furetti-before.webp" srcset="assets/images/furetti-before-800w.webp 800w, assets/images/furetti-before.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Furetti Cucina - cardápio digital antigo (Menap)"
               class="project-card__img project-card__img--before"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <img
-              src="assets/images/furetti-after.webp"
+              src="assets/images/furetti-after.webp" srcset="assets/images/furetti-after-800w.webp 800w, assets/images/furetti-after.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Furetti Cucina - site completo com cardápio e reservas"
               class="project-card__img project-card__img--after"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <span class="project-card__label project-card__label--before">Antes</span>
             <span class="project-card__label project-card__label--after">Depois</span>
@@ -610,16 +628,16 @@
         <article class="project-card reveal" data-category="gastronomia">
           <div class="project-card__slider" data-slider>
             <img
-              src="assets/images/benta-before.webp"
+              src="assets/images/benta-before.webp" srcset="assets/images/benta-before-800w.webp 800w, assets/images/benta-before.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Benta Brigaderia - site antigo fora do ar"
               class="project-card__img project-card__img--before"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <img
-              src="assets/images/benta-after.webp"
+              src="assets/images/benta-after.webp" srcset="assets/images/benta-after-800w.webp 800w, assets/images/benta-after.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Benta Brigaderia - site profissional com catálogo"
               class="project-card__img project-card__img--after"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <span class="project-card__label project-card__label--before">Antes</span>
             <span class="project-card__label project-card__label--after">Depois</span>
@@ -666,16 +684,16 @@
         <article class="project-card reveal" data-category="ecommerce">
           <div class="project-card__slider" data-slider>
             <img
-              src="assets/images/suplementos-before.webp"
+              src="assets/images/suplementos-before.webp" srcset="assets/images/suplementos-before-800w.webp 800w, assets/images/suplementos-before.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Suplementos Express - sem presença digital"
               class="project-card__img project-card__img--before"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <img
-              src="assets/images/suplementos-after.webp"
+              src="assets/images/suplementos-after.webp" srcset="assets/images/suplementos-after-800w.webp 800w, assets/images/suplementos-after.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Suplementos Express - loja online com catálogo e entrega"
               class="project-card__img project-card__img--after"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <span class="project-card__label project-card__label--before">Antes</span>
             <span class="project-card__label project-card__label--after">Depois</span>
@@ -723,16 +741,16 @@
         <article class="project-card reveal" data-category="saude">
           <div class="project-card__slider" data-slider>
             <img
-              src="assets/images/drmarcio-before.webp"
+              src="assets/images/drmarcio-before.webp" srcset="assets/images/drmarcio-before-800w.webp 800w, assets/images/drmarcio-before.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Dr. Marcio Crisanto - apenas Doctoralia"
               class="project-card__img project-card__img--before"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <img
-              src="assets/images/drmarcio-after.webp"
+              src="assets/images/drmarcio-after.webp" srcset="assets/images/drmarcio-after-800w.webp 800w, assets/images/drmarcio-after.webp 1600w" sizes="(min-width: 768px) min(50vw, 580px), calc(100vw - 48px)"
               alt="Dr. Marcio Crisanto - site profissional com agendamento"
               class="project-card__img project-card__img--after"
-              loading="lazy"
+              loading="lazy" width="1600" height="1000"
             >
             <span class="project-card__label project-card__label--before">Antes</span>
             <span class="project-card__label project-card__label--after">Depois</span>
@@ -952,7 +970,7 @@
         </div>
 
         <form class="contact__form reveal" id="contactForm">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="contact-name" class="sr-only">Seu nome</label>
           <input type="text" class="contact__input" id="contact-name" name="name" placeholder="Seu nome" required autocomplete="name">
           <label for="contact-email" class="sr-only">Seu e-mail</label>
@@ -960,6 +978,7 @@
           <label for="contact-message" class="sr-only">Sua mensagem</label>
           <textarea class="contact__textarea" id="contact-message" name="message" placeholder="Sua mensagem..." required></textarea>
           <button type="submit" class="contact__submit" id="contactSubmit">Enviar mensagem</button>
+          <p class="contact__status" id="contactStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
