@@ -1,48 +1,43 @@
-# Guia de Deploy — Portfólio Luiz Eduardo
+# Deploy do devluizcrisanto.com.br
 
-## Imagens (PRIORIDADE)
+Site estático (HTML, CSS e JavaScript puro, sem etapa de build) hospedado na **Netlify**.
 
-Substitua os SVGs placeholder por screenshots reais dos projetos:
+## Como publica
 
-```
-assets/images/
-├── clifor-before.webp        ← Google Business antes
-├── clifor-after.webp         ← Site cliforolinda.com.br
-├── novolar-before.webp       ← Sem presença digital
-├── novolar-after.webp        ← Site novolargeriatrico.com.br
-├── ortopedica-before.webp    ← Google Business antes
-└── ortopedica-after.webp     ← Site clinicaortopedicadorecife.com.br
-```
+- Push na `main` publica o site em produção.
+- Todo pull request ganha um deploy preview em
+  `https://deploy-preview-<número>--site-portfolio-luizcrisanto.netlify.app`.
+- Mudança estrutural, layout ou SEO técnico: branch + PR + preview. Só o Luiz faz merge.
 
-**Formato ideal:** WebP, 1600x1000px, qualidade 80%.
-**Converter com:** https://squoosh.app (gratuito, roda no browser)
+## Arquivos de configuração
 
-Após substituir, atualize os `src` no `index.html` de `.svg` para `.webp`.
+| Arquivo | Para que serve |
+|---|---|
+| `_headers` | Cabeçalhos HTTP da Netlify: segurança (CSP, nosniff, Referrer-Policy, Permissions-Policy, HSTS) e cache longo para fontes e imagens. |
+| `robots.txt` | Libera tudo e aponta o sitemap. |
+| `sitemap.xml` | Lista as páginas. Atualize o `lastmod` quando a página mudar. |
+| `llms.txt` | Resumo do site para assistentes de IA. |
 
-## Deploy no GitHub Pages
+**Atenção à CSP:** o site só carrega arquivos do próprio domínio. Se um dia entrar script, fonte ou imagem de outro domínio (ex.: Google Analytics), adicione o domínio no `_headers` ou ele será bloqueado. O formulário envia para `formsubmit.co`, que já está liberado em `connect-src` e `form-action`.
 
-```bash
-git init
-git add .
-git commit -m "feat: portfólio v1"
-git branch -M main
-git remote add origin https://github.com/SEU-USER/site-portfolio.git
-git push -u origin main
-```
+## Fontes
 
-No GitHub: Settings → Pages → Source: main → / (root) → Save.
+Satoshi e JetBrains Mono ficam em `assets/fonts/` (licenças em `assets/fonts/LICENCAS.md`). Não há mais chamada ao Fontshare nem ao Google Fonts.
 
-## Deploy na Vercel
+## Imagens
 
-1. Conecte o repositório em vercel.com
-2. Framework Preset: Other
-3. Output Directory: ./ (raiz)
-4. Deploy automático a cada push
+- Formato WebP. As capturas dos projetos têm 1600x1000 e uma versão `-800w` para celular (usada via `srcset`).
+- Para gerar a versão menor de uma imagem nova (Python com Pillow):
 
-## Checklist pré-deploy
+  ```bash
+  python3 -c "from PIL import Image; im=Image.open('assets/images/NOME.webp'); im.thumbnail((800,800)); im.save('assets/images/NOME-800w.webp', quality=80)"
+  ```
 
-- [ ] Substituir imagens placeholder por screenshots reais (WebP)
-- [ ] Atualizar links do LinkedIn e GitHub no index.html
-- [ ] Testar no celular (slider funciona sem scroll?)
-- [ ] Adicionar favicon.ico
-- [ ] Configurar domínio personalizado (opcional)
+- Sempre informe `width` e `height` no `<img>` para a página não pular enquanto carrega.
+- Imagens de compartilhamento: `og-home.jpg` e `og-clinicas.jpg` (1200x630).
+
+## Checklist antes do merge
+
+- [ ] Preview abre sem erro no console (celular e desktop)
+- [ ] Lighthouse no preview: desempenho, acessibilidade e SEO sem queda
+- [ ] `lastmod` do `sitemap.xml` atualizado nas páginas alteradas

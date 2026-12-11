@@ -3,7 +3,7 @@
    Organização: Reset → Base → Header → Hero → Seções → Footer → Utilitários → MQ
    ========================================================================== */
 
-@import url('variables.css');
+/* variables.css é carregado em paralelo pelo HTML (antes vinha por @import, em série) */
 
 /* ── 1. RESET / BASE ──────────────────────────────────────────────────────── */
 
@@ -23,7 +23,7 @@ html {
 body {
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
@@ -51,6 +51,13 @@ ul, ol {
   list-style: none;
 }
 
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
   color: var(--color-text-heading);
@@ -60,7 +67,13 @@ h1, h2, h3, h4 {
 
 ::selection {
   background-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
+}
+
+/* Foco visível padrão (Lara, 11/12) */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 /* ── 2. CONTAINER / LAYOUT ────────────────────────────────────────────────── */
@@ -108,9 +121,7 @@ h1, h2, h3, h4 {
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(10, 10, 15, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(10, 10, 15, 0.96); /* fundo quase sólido no lugar do desfoque: desfoque custa caro no celular */
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition-base);
 }
@@ -182,6 +193,10 @@ h1, h2, h3, h4 {
   border: none;
   cursor: pointer;
   padding: var(--space-sm);
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
   z-index: 1001;
 }
 
@@ -272,20 +287,26 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: var(--space-sm);
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   padding: var(--space-md) var(--space-xl);
+  min-height: 48px;
   border-radius: var(--border-radius);
   font-weight: 600;
   font-size: var(--text-base);
-  transition: transform var(--transition-fast), box-shadow var(--transition-base);
+  transition: transform var(--transition-fast), box-shadow var(--transition-base), background var(--transition-fast);
   border: none;
   cursor: pointer;
 }
 
 .hero__cta:hover {
+  background: var(--color-accent-light);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
-  color: #fff;
+  color: var(--color-on-accent);
+}
+
+.hero__cta:active {
+  background: var(--color-accent-active);
 }
 
 .hero__cta svg {
@@ -382,17 +403,17 @@ h1, h2, h3, h4 {
 }
 
 .project-card__img--after {
-  clip-path: inset(0 50% 0 0);
+  clip-path: inset(0 0 0 50%);
 }
 
 /* Labels "Antes" e "Depois" */
 .project-card__label {
   position: absolute;
   top: var(--space-md);
-  padding: var(--space-xs) var(--space-md);
+  padding: 4px 10px;
   border-radius: var(--border-radius-sm);
-  font-size: var(--text-xs);
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
   z-index: 5;
@@ -401,15 +422,15 @@ h1, h2, h3, h4 {
 }
 
 .project-card__label--before {
-  right: var(--space-md);
+  left: var(--space-md);
   background: var(--color-label-before);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .project-card__label--after {
-  left: var(--space-md);
+  right: var(--space-md);
   background: var(--color-label-after);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 /* Divisor do slider */
@@ -463,7 +484,7 @@ h1, h2, h3, h4 {
 }
 
 .project-card__slider--dragging .project-card__handle svg {
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .project-card__slider--dragging .project-card__divider {
@@ -549,6 +570,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   font-size: var(--text-sm);
   padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
   border: 1px solid var(--color-accent);
   border-radius: var(--border-radius-sm);
   transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
@@ -556,7 +578,7 @@ h1, h2, h3, h4 {
 
 .project-card__link:hover {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   transform: translateY(-2px);
 }
 
@@ -580,8 +602,9 @@ h1, h2, h3, h4 {
 .filter-btn {
   background: transparent;
   border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  color: #cbd5e1;
   padding: var(--space-xs) var(--space-lg);
+  min-height: 44px;
   border-radius: 999px;
   font-size: var(--text-sm);
   font-weight: 500;
@@ -595,15 +618,17 @@ h1, h2, h3, h4 {
   color: var(--color-text-heading);
 }
 
-.filter-btn:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
 .filter-btn--active {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.filter-btn--active:hover {
+  background: var(--color-accent-light);
+  border-color: var(--color-accent-light);
+  color: var(--color-on-accent);
 }
 
 /* Card oculto pelo filtro — !important garante prioridade sobre media queries */
@@ -655,9 +680,7 @@ h1, h2, h3, h4 {
   top: var(--space-md);
   left: var(--space-md);
   z-index: 3;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.72);
   color: #fff;
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--border-radius-sm);
@@ -678,6 +701,7 @@ h1, h2, h3, h4 {
 /* ── 5d. SHOWCASE GALLERY (marquee 3D) ───────────────────────────────────── */
 
 .showcase {
+  position: relative;
   padding: var(--space-2xl) 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -704,6 +728,42 @@ h1, h2, h3, h4 {
   transform: scale(1.05) translateY(-4px);
   border-color: var(--color-accent);
   box-shadow: var(--shadow-glow);
+}
+
+.showcase--paused .showcase__track {
+  animation-play-state: paused !important;
+}
+
+.showcase__pause {
+  position: absolute;
+  right: 10%;
+  bottom: 2px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.showcase__pause:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-light);
+}
+
+.showcase__play-icon,
+.showcase__pause[aria-pressed="true"] .showcase__pause-icon {
+  display: none;
+}
+
+.showcase__pause[aria-pressed="true"] .showcase__play-icon {
+  display: block;
 }
 
 @keyframes showcase-scroll {
@@ -755,7 +815,7 @@ h1, h2, h3, h4 {
 
 .stats__label {
   font-size: var(--text-sm);
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   letter-spacing: 0.02em;
 }
 
@@ -820,8 +880,9 @@ h1, h2, h3, h4 {
 
 .timeline-item__desc {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  line-height: 1.8;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  max-width: 70ch;
 }
 
 /* ── 6b. CTA — CHAMADA PARA AÇÃO ─────────────────────────────────────────── */
@@ -877,6 +938,7 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-md) var(--space-xl);
+  min-height: 48px;
   border-radius: var(--border-radius);
   font-weight: 600;
   font-size: var(--text-base);
@@ -890,24 +952,37 @@ h1, h2, h3, h4 {
   transform: translateY(-2px);
 }
 
+/* Primário: um verde de marca só; o WhatsApp se diferencia pelo ícone */
 .cta__btn--whatsapp {
-  background: #25D366;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .cta__btn--whatsapp:hover {
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-  color: #fff;
+  background: var(--color-accent-light);
+  box-shadow: var(--shadow-glow);
+  color: var(--color-on-accent);
 }
 
+.cta__btn--whatsapp:active {
+  background: var(--color-accent-active);
+}
+
+/* Secundário: contorno */
 .cta__btn--email {
-  background: var(--color-accent);
-  color: #fff;
+  background: transparent;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .cta__btn--email:hover {
-  box-shadow: var(--shadow-glow);
-  color: #fff;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: var(--color-accent-light);
+  color: var(--color-accent-text-hover);
+}
+
+.cta__btn--email:active {
+  background: rgba(16, 185, 129, 0.2);
 }
 
 /* ── 7. CONTATO ───────────────────────────────────────────────────────────── */
@@ -963,6 +1038,12 @@ h1, h2, h3, h4 {
   font-weight: 500;
 }
 
+a.contact__item-value {
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+}
+
 .contact__form {
   display: flex;
   flex-direction: column;
@@ -982,6 +1063,12 @@ h1, h2, h3, h4 {
   outline: none;
 }
 
+.contact__input::placeholder,
+.contact__textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
 .contact__input:focus,
 .contact__textarea:focus {
   border-color: var(--color-accent);
@@ -994,9 +1081,10 @@ h1, h2, h3, h4 {
 
 .contact__submit {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   border: none;
   padding: var(--space-md) var(--space-xl);
+  min-height: 48px;
   border-radius: var(--border-radius-sm);
   font-weight: 600;
   font-size: var(--text-base);
@@ -1006,8 +1094,19 @@ h1, h2, h3, h4 {
 }
 
 .contact__submit:hover {
+  background: var(--color-accent-light);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
+}
+
+.contact__submit:active {
+  background: var(--color-accent-active);
+}
+
+.contact__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
 }
 
 /* ── 7b. MODAL ───────────────────────────────────────────────────────────── */
@@ -1032,9 +1131,7 @@ h1, h2, h3, h4 {
 .modal__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.8);
   cursor: pointer;
 }
 
@@ -1085,9 +1182,10 @@ h1, h2, h3, h4 {
 
 .modal__btn {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   border: none;
   padding: var(--space-sm) var(--space-2xl);
+  min-height: 48px;
   border-radius: var(--border-radius-sm);
   font-weight: 600;
   font-size: var(--text-base);
@@ -1096,8 +1194,13 @@ h1, h2, h3, h4 {
 }
 
 .modal__btn:hover {
+  background: var(--color-accent-light);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
+}
+
+.modal__btn:active {
+  background: var(--color-accent-active);
 }
 
 /* ── 8. FOOTER ────────────────────────────────────────────────────────────── */
@@ -1115,6 +1218,8 @@ h1, h2, h3, h4 {
 
 .footer__text a {
   color: var(--color-accent-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ── 9. UTILITÁRIOS ──────────────────────────────────────────────────────── */
@@ -1165,6 +1270,21 @@ h1, h2, h3, h4 {
 
   .nav__list--open {
     right: 0;
+  }
+
+  /* Área de toque de 48px nos links do menu do celular */
+  .nav__list {
+    gap: var(--space-xs);
+  }
+
+  .nav__link {
+    display: block;
+    min-height: 48px;
+    padding: 12px 0;
+  }
+
+  .nav__link::after {
+    bottom: 8px;
   }
 
   .nav__toggle {
@@ -1422,4 +1542,118 @@ h1, h2, h3, h4 {
   .lp-cases {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* Campo-armadilha anti-spam do formulário (fora da tela; sem estilo inline por causa da CSP) */
+.contact__honey { display: none !important; }
+
+/* ── Link para pular a navegação (aparece ao receber foco pelo teclado) ── */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-md);
+  z-index: 3000;
+  padding: 12px 20px;
+  background: var(--color-accent);
+  color: #0a0a0f;
+  font-weight: 700;
+  border-radius: var(--border-radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ── Movimento reduzido: respeita a preferência do sistema ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Galeria vira uma faixa rolável, sem cópias e sem botão de pausa */
+  .showcase {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .showcase__track {
+    animation: none;
+    padding: 0 var(--space-lg);
+  }
+
+  .showcase {
+    scroll-snap-type: x proximity;
+  }
+
+  .showcase__img {
+    scroll-snap-align: start;
+  }
+
+  .showcase:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .showcase__img[aria-hidden="true"],
+  .showcase__pause {
+    display: none;
+  }
+
+  .hero__signal-dot {
+    animation: none;
+  }
+}
+
+/* Status do formulário (anunciado pelo leitor de tela) */
+.contact__status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-accent-light);
+}
+
+.contact__status:empty {
+  min-height: 0;
+}
+
+.contact__status--error {
+  color: #fca5a5;
+}
+
+.contact__status a {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Área de toque de 44 px sem mudar o desenho da linha */
+.contact__status a::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
 }

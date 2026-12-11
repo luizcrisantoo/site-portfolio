@@ -3,6 +3,13 @@
    Portfólio Luiz Eduardo Cajueiro Crisanto
    ========================================================================== */
 
+/* ── Fontes (servidas pelo próprio site; licenças em assets/fonts/LICENCAS.md) ── */
+@font-face { font-family: 'Satoshi'; src: url('../assets/fonts/satoshi-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('../assets/fonts/satoshi-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('../assets/fonts/satoshi-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('../assets/fonts/satoshi-900.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+
 :root {
   /* ── Cores principais ── */
   --color-bg:           #0a0a0f;
@@ -14,6 +21,11 @@
   --color-accent:       #10b981;
   --color-accent-light: #34d399;
   --color-accent-glow:  rgba(16, 185, 129, 0.15);
+  --color-accent-active: #059669;
+  --color-on-accent:    #0a0a0f;   /* texto sobre o verde: 7,79:1 */
+  --color-accent-text:  #34d399;   /* verde como texto/borda no fundo escuro */
+  --color-accent-text-hover: #6ee7b7;
+  --color-focus:        #f8fafc;
 
   /* ── Texto ── */
   --color-text:         #e2e8f0;
@@ -22,8 +34,8 @@
 
   /* ── Status / Feedback ── */
   --color-success:      #22c55e;
-  --color-label-before: #ef4444;
-  --color-label-after:  #22c55e;
+  --color-label-before: #f87171;   /* com texto escuro: 7,14:1 */
+  --color-label-after:  #10b981;   /* com texto escuro: 7,79:1 */
 
   /* ── Tipografia ── */
   --font-body:    'Satoshi', system-ui, -apple-system, sans-serif;
@@ -31,7 +43,7 @@
   --font-heading: 'Satoshi', system-ui, sans-serif;
 
   /* ── Tamanhos de fonte (escala modular) ── */
-  --text-xs:   0.75rem;
+  --text-xs:   0.875rem;  /* mínimo de 14 px em rótulos e tags (spec 4.1) */
   --text-sm:   0.875rem;
   --text-base: 1rem;
   --text-lg:   1.125rem;
