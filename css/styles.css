@@ -2327,11 +2327,10 @@ a.contact__item--link .contact__item-value {
     margin-bottom: var(--space-lg);
   }
 
-  /* 3 colunas no desktop: 6 destaques em 2 linhas. "dense" puxa os cards
-     5 e 6 para a linha do 4º, e o CTA do meio ocupa a linha inteira logo abaixo. */
+  /* 3 colunas no desktop: 6 destaques em 2 linhas e o CTA do meio
+     (versão --end, depois do 6º card no HTML) ocupa a linha inteira abaixo. */
   .projects__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-flow: row dense;
     gap: var(--space-lg);
   }
 
@@ -2344,27 +2343,87 @@ a.contact__item--link .contact__item-value {
     margin-bottom: var(--space-xs);
   }
 
-  .project-card__tech {
-    flex-wrap: nowrap;
-    overflow: hidden;
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .project-card__tech-item {
-    white-space: nowrap;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .project-card__tech-item:nth-child(n+3) {
-    display: none;
-  }
-
   .contact__textarea {
     min-height: 120px;
   }
+}
+
+/* ==========================================================================
+   Revisão da Lara no PR #6
+   ========================================================================== */
+
+/* CTA do meio: uma versão por tamanho de tela, sempre só uma no leitor de tela */
+.projects__cta--end {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .projects__cta--mid {
+    display: none;
+  }
+
+  .projects__cta--end:not([hidden]) {
+    display: flex;
+  }
+}
+
+/* Chips: até 2 por card, rótulo inteiro, quebram de linha se precisar */
+.project-card__tech {
+  flex-wrap: wrap;
+}
+
+.project-card__tech-item {
+  white-space: normal;
+}
+
+.project-card__tech-item:nth-child(n+3) {
+  display: none;
+}
+
+/* "Ver site ao vivo" sempre no pé do card, alinhado entre cards da mesma fileira */
+.project-card__tech {
+  margin-bottom: var(--space-md);
+}
+
+.project-card__link,
+.project-card__tech + .project-card__link {
+  margin-top: auto;
+}
+
+/* Botão do WhatsApp do CTA do meio em 1 linha no celular */
+@media (max-width: 767px) {
+  .projects__cta-actions .cta__btn {
+    white-space: nowrap;
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+}
+
+/* Experiência mais curta */
+@media (max-width: 1023px) {
+  .timeline-item {
+    margin-bottom: var(--space-xl);
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .experience__timeline {
+    margin-top: 0;
+  }
+
+  .timeline-item {
+    padding: 20px var(--space-lg);
+  }
+}
+
+/* Links de texto com área de toque de 44 px sem mudar o layout */
+.stats__context a,
+.footer__text a {
+  padding: 14px 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

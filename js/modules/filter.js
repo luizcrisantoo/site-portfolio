@@ -33,7 +33,7 @@ const FilterModule = (function () {
     var more = document.getElementById('projetos-extras');
     var moreWrap = document.querySelector('[data-more-wrap]');
     var moreBtn = document.querySelector('[data-more-toggle]');
-    var midCta = document.querySelector('[data-projects-cta]');
+    var midCtas = document.querySelectorAll('[data-projects-cta]');
 
     if (!cards.length) return;
 
@@ -92,7 +92,7 @@ const FilterModule = (function () {
 
         if (more) more.hidden = all ? !expanded : false;
         if (moreWrap) moreWrap.hidden = !all || !more;
-        if (midCta) midCta.hidden = !all;
+        midCtas.forEach(function (c) { c.hidden = !all; });
 
         cards.forEach(function (card) {
           if (all || card.getAttribute('data-category') === filter) {
