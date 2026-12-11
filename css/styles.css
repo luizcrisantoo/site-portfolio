@@ -1237,14 +1237,15 @@ a.contact__item-value {
 }
 
 /* ── 10. ANIMAÇÕES (Scroll Reveal) ────────────────────────────────────────── */
+/* Só esconde quando o JS está ativo (classe .js no <html>, via js/js-enabled.js) */
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity var(--transition-slow), transform var(--transition-slow);
 }
 
-.reveal--visible {
+.js .reveal--visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1583,7 +1584,7 @@ main:focus {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
   }

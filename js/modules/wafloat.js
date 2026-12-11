@@ -2,7 +2,8 @@
    WAFLOAT.JS — Botão flutuante de WhatsApp (só aparece no celular, via CSS)
 
    - Aparece depois de 600px de rolagem
-   - Some quando o CTA final ou o formulário de contato estão na tela
+   - Some quando o CTA final, o CTA do meio dos projetos ou o formulário
+     de contato estão na tela
    - Some enquanto um comparador antes/depois passa pela faixa de baixo da
      tela, onde o botão fica (para não cobrir a borda direita do comparador)
    ========================================================================== */
@@ -38,6 +39,7 @@ const WaFloatModule = (function () {
 
     var targets = ['cta', 'contact']
       .map(function (id) { return document.getElementById(id); })
+      .concat([].slice.call(document.querySelectorAll('[data-projects-cta]')))
       .filter(Boolean);
 
     if (targets.length && 'IntersectionObserver' in window) {
