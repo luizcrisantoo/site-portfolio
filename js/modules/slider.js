@@ -4,6 +4,7 @@
    Técnica:
    - Imagem "antes" fica por baixo (posição absoluta, cobrindo tudo)
    - Imagem "depois" fica por cima, com clip-path controlado via JS
+   - "Antes" à esquerda, "Depois" à direita (ordem de leitura)
    - Input range invisível captura interação (mouse + touch)
    - Divisor + handle seguem a posição do range
 
@@ -32,7 +33,7 @@ const SliderModule = (function () {
     // ── Atualizar posição visual do slider ──
     function updateSlider(value) {
       const percent = value;
-      imgAfter.style.clipPath = 'inset(0 ' + (100 - percent) + '% 0 0)';
+      imgAfter.style.clipPath = 'inset(0 0 0 ' + percent + '%)';
       divider.style.left  = percent + '%';
       handle.style.left   = percent + '%';
     }
