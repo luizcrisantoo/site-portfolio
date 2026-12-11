@@ -41,7 +41,7 @@ const SliderModule = (function () {
     // ── Texto lido pelo leitor de tela (Antes à esquerda, Depois à direita) ──
     function updateValueText(value) {
       const v = Math.round(value);
-      range.setAttribute('aria-valuetext', v + '% antes, ' + (100 - v) + '% depois');
+      range.setAttribute('aria-valuetext', 'Mostrando ' + v + '% do antes e ' + (100 - v) + '% do depois');
     }
 
     // ── Input event (funciona com mouse, touch e teclado) ──

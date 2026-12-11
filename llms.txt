@@ -1,6 +1,6 @@
 # Luiz Crisanto | Sites profissionais em Recife
 
-> Luiz Eduardo Cajueiro Crisanto é desenvolvedor web em Recife (PE) e cria sites profissionais para negócios locais, com foco em clínicas e consultórios. Os sites têm domínio próprio, agendamento pelo WhatsApp e presença no Google. 11 projetos entregues em saúde, gastronomia, e-commerce e tecnologia.
+> Luiz Eduardo Cajueiro Crisanto é desenvolvedor web em Recife (PE) e cria sites profissionais para negócios locais, com foco em clínicas e consultórios. Os sites têm domínio próprio, agendamento pelo WhatsApp e presença no Google. 11 projetos no portfólio em saúde, gastronomia, e-commerce e tecnologia.
 
 ## Páginas
 
@@ -12,7 +12,7 @@
 - Saúde: Clínica Ortopédica de Olinda (Clifor), Novo Lar Geriátrico, Clínica Ortopédica do Recife, Angiocenter, Dr. Marcelo Crisanto, Dr. Marcio Crisanto
 - Gastronomia: Furetti Cucina, Don Chingón, Benta Brigaderia
 - E-commerce: Suplementos Express
-- Aplicativo web: Constante
+- Projeto próprio: Constante (aplicativo web)
 
 ## Contato
 

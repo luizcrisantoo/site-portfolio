@@ -24,6 +24,31 @@ const ContactModule = (function () {
       statusEl.classList.toggle('contact__status--error', !!isError);
     }
 
+    function link(href, label) {
+      var a = document.createElement('a');
+      a.href = href;
+      a.textContent = label;
+      if (href.indexOf('http') === 0) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      return a;
+    }
+
+    // Erro com o WhatsApp e o e-mail clicáveis
+    function setErrorStatus() {
+      if (!statusEl) return;
+      statusEl.textContent = '';
+      statusEl.classList.add('contact__status--error');
+      statusEl.append(
+        'Não consegui enviar agora. Tente de novo ou me chame no WhatsApp, ',
+        link('https://wa.me/5581998080009', '(81) 99808-0009'),
+        ', ou por ',
+        link('mailto:luiz.crisanto@gmail.com', 'e-mail'),
+        '.'
+      );
+    }
+
     if (!form || !modal) return;
 
     // ── Envio do formulário via fetch ──
@@ -72,7 +97,7 @@ const ContactModule = (function () {
         }
       })
       .catch(function () {
-        setStatus('Não foi possível enviar agora. Tente de novo ou fale comigo pelo WhatsApp ou e-mail.', true);
+        setErrorStatus();
       })
       .finally(function () {
         submitBtn.disabled = false;

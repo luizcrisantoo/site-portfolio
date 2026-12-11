@@ -24,6 +24,23 @@ const ShowcaseModule = (function () {
       });
     }
 
+    // Movimento reduzido: a galeria vira faixa rolável, então precisa ser
+    // alcançável pelo teclado e se anunciar como região.
+    if (section && window.matchMedia) {
+      var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var syncScrollable = function () {
+        if (mq.matches) {
+          section.setAttribute('role', 'region');
+          section.setAttribute('tabindex', '0');
+        } else {
+          section.removeAttribute('role');
+          section.removeAttribute('tabindex');
+        }
+      };
+      syncScrollable();
+      if (mq.addEventListener) mq.addEventListener('change', syncScrollable);
+    }
+
     track.addEventListener('mouseenter', function () {
       track.style.animationPlayState = 'paused';
     });

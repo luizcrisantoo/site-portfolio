@@ -758,11 +758,11 @@ h1, h2, h3, h4 {
 }
 
 .showcase__play-icon,
-.showcase--paused .showcase__pause-icon {
+.showcase__pause[aria-pressed="true"] .showcase__pause-icon {
   display: none;
 }
 
-.showcase--paused .showcase__play-icon {
+.showcase__pause[aria-pressed="true"] .showcase__play-icon {
   display: block;
 }
 
@@ -1600,6 +1600,19 @@ main:focus {
     padding: 0 var(--space-lg);
   }
 
+  .showcase {
+    scroll-snap-type: x proximity;
+  }
+
+  .showcase__img {
+    scroll-snap-align: start;
+  }
+
+  .showcase:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
   .showcase__img[aria-hidden="true"],
   .showcase__pause {
     display: none;
@@ -1624,4 +1637,10 @@ main:focus {
 
 .contact__status--error {
   color: #fca5a5;
+}
+
+.contact__status a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
