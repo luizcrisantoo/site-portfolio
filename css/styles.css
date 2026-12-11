@@ -2455,7 +2455,10 @@ html:not(.js) .projects__filters {
 
 /* Folga de altura no celular: espaços um pouco menores, sem mexer em texto */
 @media (max-width: 639px) {
-  .section {
+  .section,
+  .section.how,
+  .section.experience,
+  .cta {
     padding: 52px 0;
   }
 
@@ -2471,4 +2474,13 @@ html:not(.js) .projects__filters {
     padding-top: var(--space-md);
     padding-bottom: var(--space-md);
   }
+}
+
+/* Rótulos do comparador numa linha só (proposta da Lara no #7) */
+.project-card__label {
+  max-width: none;
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: .04em;
+  padding: 4px 10px;
 }

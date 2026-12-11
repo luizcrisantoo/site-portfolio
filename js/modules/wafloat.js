@@ -5,8 +5,8 @@
    - Some quando o CTA final, o CTA do meio dos projetos, o botão de
      "Como funciona", os filtros ou o "Ver todos"
      (data-wa-hide) ou o formulário de contato estão na tela
-   - Some enquanto um comparador antes/depois passa pela faixa de baixo da
-     tela, onde o botão fica (para não cobrir a borda direita do comparador)
+   - Some só enquanto a pessoa arrasta um comparador antes/depois
+     (do toque/clique até soltar)
    ========================================================================== */
 
 const WaFloatModule = (function () {
@@ -20,11 +20,11 @@ const WaFloatModule = (function () {
 
     var scrolledEnough = false;
     var visibleSections = 0;
-    var slidersUnderBtn = 0;
+    var dragging = false;
 
     function update() {
       btn.classList.toggle('wa-float--visible',
-        scrolledEnough && visibleSections === 0 && slidersUnderBtn === 0);
+        scrolledEnough && visibleSections === 0 && !dragging);
     }
 
     function onScroll() {
@@ -56,35 +56,25 @@ const WaFloatModule = (function () {
       targets.forEach(function (t) { observer.observe(t); });
     }
 
-    // Comparadores: observa só a faixa de 96px no pé da tela (onde o botão fica)
+    // Comparadores: some só enquanto a pessoa arrasta um comparador
     var sliders = document.querySelectorAll('[data-slider]');
-    if (sliders.length && 'IntersectionObserver' in window) {
-      var sliderSeen = new Map();
-      var sliderObserver = null;
-      var lastHeight = 0;
-
-      function watchSliders() {
-        var h = window.innerHeight;
-        if (h === lastHeight) return;
-        lastHeight = h;
-        if (sliderObserver) sliderObserver.disconnect();
-        sliderSeen.clear();
-        sliderObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            sliderSeen.set(entry.target, entry.isIntersecting);
-          });
-          slidersUnderBtn = 0;
-          sliderSeen.forEach(function (on) { if (on) slidersUnderBtn++; });
-          update();
-        }, { rootMargin: '-' + Math.max(h - 96, 0) + 'px 0px 0px 0px' });
-        sliders.forEach(function (s) { sliderObserver.observe(s); });
+    if (sliders.length) {
+      function startDrag() {
+        if (dragging) return;
+        dragging = true;
+        update();
       }
-
-      watchSliders();
-      var resizeTimer;
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(watchSliders, 150);
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        update();
+      }
+      sliders.forEach(function (s) {
+        s.addEventListener('pointerdown', startDrag, { passive: true });
+        s.addEventListener('touchstart', startDrag, { passive: true });
+      });
+      ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(function (ev) {
+        window.addEventListener(ev, endDrag, { passive: true });
       });
     }
   }
