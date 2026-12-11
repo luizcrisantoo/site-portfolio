@@ -1640,7 +1640,20 @@ main:focus {
 }
 
 .contact__status a {
+  position: relative;
+  display: inline-block;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Área de toque de 44 px sem mudar o desenho da linha */
+.contact__status a::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
 }
