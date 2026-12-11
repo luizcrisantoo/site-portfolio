@@ -10,6 +10,7 @@ const ContactModule = (function () {
   'use strict';
 
   const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/luiz.crisanto@gmail.com';
+  const SEND_TIMEOUT_MS = 15000; // 15 s
 
   function init() {
     const form = document.getElementById('contactForm');
@@ -74,8 +75,13 @@ const ContactModule = (function () {
       submitBtn.textContent = 'Enviando...';
       setStatus('Enviando sua mensagem...');
 
+      // Se o formsubmit.co demorar demais, desiste e mostra o erro
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, SEND_TIMEOUT_MS) : null;
+
       fetch(FORMSUBMIT_URL, {
         method: 'POST',
+        signal: controller ? controller.signal : undefined,
         body: JSON.stringify(data),
         headers: {
           'Content-Type': 'application/json',
@@ -100,6 +106,7 @@ const ContactModule = (function () {
         setErrorStatus();
       })
       .finally(function () {
+        if (timer) clearTimeout(timer);
         submitBtn.disabled = false;
         submitBtn.textContent = 'Enviar mensagem';
       });
