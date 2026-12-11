@@ -2443,3 +2443,32 @@ a.contact__item--link .contact__item-value {
 .project-card__label--after {
   text-align: right;
 }
+
+/* ==========================================================================
+   PR #7: acabamento (achados baixos do Murilo no #6)
+   ========================================================================== */
+
+/* Sem JavaScript os filtros não funcionam: some com eles (o html ganha .js no <head>) */
+html:not(.js) .projects__filters {
+  display: none;
+}
+
+/* Folga de altura no celular: espaços um pouco menores, sem mexer em texto */
+@media (max-width: 639px) {
+  .section {
+    padding: 52px 0;
+  }
+
+  .projects__grid {
+    gap: var(--space-lg);
+  }
+
+  .stats__grid {
+    row-gap: var(--space-md);
+  }
+
+  .stats__item {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+}
