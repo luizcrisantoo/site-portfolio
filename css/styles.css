@@ -1947,3 +1947,18 @@ main:focus {
 section[id] {
   scroll-margin-top: 80px;
 }
+
+/* Faixa de números com 3 itens (Furetti e Benta saíram como prova) */
+.stats__item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .stats__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stats__item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
