@@ -1671,9 +1671,14 @@ main:focus {
   text-wrap: balance;
 }
 
-/* Se quebrar, o "·" desce junto com o cargo */
+/* Cargo nunca quebra no meio; em tela estreita desce inteiro para a 2ª linha, sem o "·" solto */
 .hero__intro-role {
   white-space: nowrap;
+}
+
+@media (max-width: 519px) {
+  .hero__intro-role { display: block; }
+  .hero__intro-sep { display: none; }
 }
 
 /* 2.2 Botões do hero: WhatsApp principal + "Ver projetos" em contorno */
