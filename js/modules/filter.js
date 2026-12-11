@@ -1,7 +1,7 @@
 /* ==========================================================================
    FILTER.JS: filtro de projetos e "Ver todos" (spec Lara 3.4)
 
-   - "Todos": mostra os 6 em destaque + CTA do meio + botão "Ver todos".
+   - "Destaques" (data-filter="todos"): mostra os 6 em destaque + CTA do meio + botão "Ver todos".
    - Outro filtro: mostra todos os projetos da categoria (extras abertos),
      esconde o CTA do meio e o botão.
    - "Ver todos" abre os 5 extras e leva o foco ao título do 1º card novo;
