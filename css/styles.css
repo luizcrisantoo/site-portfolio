@@ -3,7 +3,7 @@
    Organização: Reset → Base → Header → Hero → Seções → Footer → Utilitários → MQ
    ========================================================================== */
 
-@import url('variables.css');
+/* variables.css é carregado em paralelo pelo HTML (antes vinha por @import, em série) */
 
 /* ── 1. RESET / BASE ──────────────────────────────────────────────────────── */
 
@@ -23,7 +23,7 @@ html {
 body {
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
@@ -51,6 +51,13 @@ ul, ol {
   list-style: none;
 }
 
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
   color: var(--color-text-heading);
@@ -60,7 +67,13 @@ h1, h2, h3, h4 {
 
 ::selection {
   background-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
+}
+
+/* Foco visível padrão (Lara, 11/12) */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 /* ── 2. CONTAINER / LAYOUT ────────────────────────────────────────────────── */
@@ -108,9 +121,7 @@ h1, h2, h3, h4 {
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(10, 10, 15, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(10, 10, 15, 0.96); /* fundo quase sólido no lugar do desfoque: desfoque custa caro no celular */
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition-base);
 }
@@ -182,6 +193,10 @@ h1, h2, h3, h4 {
   border: none;
   cursor: pointer;
   padding: var(--space-sm);
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
   z-index: 1001;
 }
 
@@ -272,20 +287,26 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: var(--space-sm);
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   padding: var(--space-md) var(--space-xl);
+  min-height: 48px;
   border-radius: var(--border-radius);
   font-weight: 600;
   font-size: var(--text-base);
-  transition: transform var(--transition-fast), box-shadow var(--transition-base);
+  transition: transform var(--transition-fast), box-shadow var(--transition-base), background var(--transition-fast);
   border: none;
   cursor: pointer;
 }
 
 .hero__cta:hover {
+  background: var(--color-accent-light);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
-  color: #fff;
+  color: var(--color-on-accent);
+}
+
+.hero__cta:active {
+  background: var(--color-accent-active);
 }
 
 .hero__cta svg {
@@ -382,17 +403,17 @@ h1, h2, h3, h4 {
 }
 
 .project-card__img--after {
-  clip-path: inset(0 50% 0 0);
+  clip-path: inset(0 0 0 50%);
 }
 
 /* Labels "Antes" e "Depois" */
 .project-card__label {
   position: absolute;
   top: var(--space-md);
-  padding: var(--space-xs) var(--space-md);
+  padding: 4px 10px;
   border-radius: var(--border-radius-sm);
-  font-size: var(--text-xs);
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
   z-index: 5;
@@ -401,15 +422,15 @@ h1, h2, h3, h4 {
 }
 
 .project-card__label--before {
-  right: var(--space-md);
+  left: var(--space-md);
   background: var(--color-label-before);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .project-card__label--after {
-  left: var(--space-md);
+  right: var(--space-md);
   background: var(--color-label-after);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 /* Divisor do slider */
@@ -463,7 +484,7 @@ h1, h2, h3, h4 {
 }
 
 .project-card__slider--dragging .project-card__handle svg {
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .project-card__slider--dragging .project-card__divider {
@@ -549,6 +570,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   font-size: var(--text-sm);
   padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
   border: 1px solid var(--color-accent);
   border-radius: var(--border-radius-sm);
   transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
@@ -556,7 +578,7 @@ h1, h2, h3, h4 {
 
 .project-card__link:hover {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   transform: translateY(-2px);
 }
 
@@ -580,8 +602,9 @@ h1, h2, h3, h4 {
 .filter-btn {
   background: transparent;
   border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  color: #cbd5e1;
   padding: var(--space-xs) var(--space-lg);
+  min-height: 44px;
   border-radius: 999px;
   font-size: var(--text-sm);
   font-weight: 500;
@@ -595,15 +618,17 @@ h1, h2, h3, h4 {
   color: var(--color-text-heading);
 }
 
-.filter-btn:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
 .filter-btn--active {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.filter-btn--active:hover {
+  background: var(--color-accent-light);
+  border-color: var(--color-accent-light);
+  color: var(--color-on-accent);
 }
 
 /* Card oculto pelo filtro — !important garante prioridade sobre media queries */
@@ -655,9 +680,7 @@ h1, h2, h3, h4 {
   top: var(--space-md);
   left: var(--space-md);
   z-index: 3;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.72);
   color: #fff;
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--border-radius-sm);
@@ -678,6 +701,7 @@ h1, h2, h3, h4 {
 /* ── 5d. SHOWCASE GALLERY (marquee 3D) ───────────────────────────────────── */
 
 .showcase {
+  position: relative;
   padding: var(--space-2xl) 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -704,6 +728,42 @@ h1, h2, h3, h4 {
   transform: scale(1.05) translateY(-4px);
   border-color: var(--color-accent);
   box-shadow: var(--shadow-glow);
+}
+
+.showcase--paused .showcase__track {
+  animation-play-state: paused !important;
+}
+
+.showcase__pause {
+  position: absolute;
+  right: 10%;
+  bottom: 2px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.showcase__pause:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-light);
+}
+
+.showcase__play-icon,
+.showcase__pause[aria-pressed="true"] .showcase__pause-icon {
+  display: none;
+}
+
+.showcase__pause[aria-pressed="true"] .showcase__play-icon {
+  display: block;
 }
 
 @keyframes showcase-scroll {
@@ -755,7 +815,7 @@ h1, h2, h3, h4 {
 
 .stats__label {
   font-size: var(--text-sm);
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   letter-spacing: 0.02em;
 }
 
@@ -820,8 +880,9 @@ h1, h2, h3, h4 {
 
 .timeline-item__desc {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  line-height: 1.8;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  max-width: 70ch;
 }
 
 /* ── 6b. CTA — CHAMADA PARA AÇÃO ─────────────────────────────────────────── */
@@ -877,6 +938,7 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-md) var(--space-xl);
+  min-height: 48px;
   border-radius: var(--border-radius);
   font-weight: 600;
   font-size: var(--text-base);
@@ -890,24 +952,37 @@ h1, h2, h3, h4 {
   transform: translateY(-2px);
 }
 
+/* Primário: um verde de marca só; o WhatsApp se diferencia pelo ícone */
 .cta__btn--whatsapp {
-  background: #25D366;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .cta__btn--whatsapp:hover {
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-  color: #fff;
+  background: var(--color-accent-light);
+  box-shadow: var(--shadow-glow);
+  color: var(--color-on-accent);
 }
 
+.cta__btn--whatsapp:active {
+  background: var(--color-accent-active);
+}
+
+/* Secundário: contorno */
 .cta__btn--email {
-  background: var(--color-accent);
-  color: #fff;
+  background: transparent;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .cta__btn--email:hover {
-  box-shadow: var(--shadow-glow);
-  color: #fff;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: var(--color-accent-light);
+  color: var(--color-accent-text-hover);
+}
+
+.cta__btn--email:active {
+  background: rgba(16, 185, 129, 0.2);
 }
 
 /* ── 7. CONTATO ───────────────────────────────────────────────────────────── */
@@ -963,6 +1038,12 @@ h1, h2, h3, h4 {
   font-weight: 500;
 }
 
+a.contact__item-value {
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+}
+
 .contact__form {
   display: flex;
   flex-direction: column;
@@ -982,6 +1063,12 @@ h1, h2, h3, h4 {
   outline: none;
 }
 
+.contact__input::placeholder,
+.contact__textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
 .contact__input:focus,
 .contact__textarea:focus {
   border-color: var(--color-accent);
@@ -994,9 +1081,10 @@ h1, h2, h3, h4 {
 
 .contact__submit {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   border: none;
   padding: var(--space-md) var(--space-xl);
+  min-height: 48px;
   border-radius: var(--border-radius-sm);
   font-weight: 600;
   font-size: var(--text-base);
@@ -1006,8 +1094,19 @@ h1, h2, h3, h4 {
 }
 
 .contact__submit:hover {
+  background: var(--color-accent-light);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
+}
+
+.contact__submit:active {
+  background: var(--color-accent-active);
+}
+
+.contact__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
 }
 
 /* ── 7b. MODAL ───────────────────────────────────────────────────────────── */
@@ -1032,9 +1131,7 @@ h1, h2, h3, h4 {
 .modal__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.8);
   cursor: pointer;
 }
 
@@ -1085,9 +1182,10 @@ h1, h2, h3, h4 {
 
 .modal__btn {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   border: none;
   padding: var(--space-sm) var(--space-2xl);
+  min-height: 48px;
   border-radius: var(--border-radius-sm);
   font-weight: 600;
   font-size: var(--text-base);
@@ -1096,8 +1194,13 @@ h1, h2, h3, h4 {
 }
 
 .modal__btn:hover {
+  background: var(--color-accent-light);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
+}
+
+.modal__btn:active {
+  background: var(--color-accent-active);
 }
 
 /* ── 8. FOOTER ────────────────────────────────────────────────────────────── */
@@ -1115,6 +1218,8 @@ h1, h2, h3, h4 {
 
 .footer__text a {
   color: var(--color-accent-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ── 9. UTILITÁRIOS ──────────────────────────────────────────────────────── */
@@ -1132,14 +1237,15 @@ h1, h2, h3, h4 {
 }
 
 /* ── 10. ANIMAÇÕES (Scroll Reveal) ────────────────────────────────────────── */
+/* Só esconde quando o JS está ativo (classe .js no <html>, via js/js-enabled.js) */
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity var(--transition-slow), transform var(--transition-slow);
 }
 
-.reveal--visible {
+.js .reveal--visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1165,6 +1271,21 @@ h1, h2, h3, h4 {
 
   .nav__list--open {
     right: 0;
+  }
+
+  /* Área de toque de 48px nos links do menu do celular */
+  .nav__list {
+    gap: var(--space-xs);
+  }
+
+  .nav__link {
+    display: block;
+    min-height: 48px;
+    padding: 12px 0;
+  }
+
+  .nav__link::after {
+    bottom: 8px;
   }
 
   .nav__toggle {
@@ -1422,4 +1543,903 @@ h1, h2, h3, h4 {
   .lp-cases {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* Campo-armadilha anti-spam do formulário (fora da tela; sem estilo inline por causa da CSP) */
+.contact__honey { display: none !important; }
+
+/* ── Link para pular a navegação (aparece ao receber foco pelo teclado) ── */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-md);
+  z-index: 3000;
+  padding: 12px 20px;
+  background: var(--color-accent);
+  color: #0a0a0f;
+  font-weight: 700;
+  border-radius: var(--border-radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ── Movimento reduzido: respeita a preferência do sistema ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Galeria vira uma faixa rolável, sem cópias e sem botão de pausa */
+  .showcase {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .showcase__track {
+    animation: none;
+    padding: 0 var(--space-lg);
+  }
+
+  .showcase {
+    scroll-snap-type: x proximity;
+  }
+
+  .showcase__img {
+    scroll-snap-align: start;
+  }
+
+  .showcase:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .showcase__img[aria-hidden="true"],
+  .showcase__pause {
+    display: none;
+  }
+
+  .hero__signal-dot {
+    animation: none;
+  }
+}
+
+/* Status do formulário (anunciado pelo leitor de tela) */
+.contact__status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-accent-light);
+}
+
+.contact__status:empty {
+  min-height: 0;
+}
+
+.contact__status--error {
+  color: #fca5a5;
+}
+
+.contact__status a {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Área de toque de 44 px sem mudar o desenho da linha */
+.contact__status a::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+/* ==========================================================================
+   PACOTE 2: contato mais claro (spec da Lara 2.1 a 2.6)
+   ========================================================================== */
+
+/* 2.1 Kicker do hero */
+.hero__intro {
+  font-size: 0.875rem;
+  color: var(--color-accent-text);
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+/* Cargo nunca quebra no meio; em tela estreita desce inteiro para a 2ª linha, sem o "·" solto */
+.hero__intro-role {
+  white-space: nowrap;
+}
+
+@media (max-width: 519px) {
+  .hero__intro-role { display: block; }
+  .hero__intro-sep { display: none; }
+}
+
+/* 2.2 Botões do hero: WhatsApp principal + "Ver projetos" em contorno */
+.hero__actions {
+  gap: var(--space-md);
+}
+
+.hero__cta {
+  min-height: 56px;
+  padding: 16px 32px;
+  line-height: 1.5;
+  justify-content: center;
+}
+
+.hero__cta--whatsapp svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hero__cta--whatsapp:hover svg {
+  transform: none;
+}
+
+.hero__cta--secondary {
+  background: transparent;
+  color: var(--color-accent-text);
+  border: 2px solid var(--color-accent-text);
+  padding: 14px 30px; /* compensa a borda para manter 56px */
+}
+
+.hero__cta--secondary:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.hero__signal {
+  display: flex;
+  width: fit-content;
+  margin-top: 20px;
+  font-size: 0.875rem;
+  color: #cbd5e1;
+}
+
+@media (max-width: 639px) {
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero__cta {
+    width: 100%;
+  }
+}
+
+/* 2.3 "Contato" do cabeçalho como botão */
+.nav__list {
+  align-items: center;
+}
+
+.nav__link--cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 10px 18px;
+  line-height: 1;
+  border: 2px solid var(--color-accent-text);
+  border-radius: 10px;
+  color: var(--color-accent-text);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nav__link--cta::after {
+  display: none;
+}
+
+.nav__link--cta:hover,
+.nav__link--cta.nav__link--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+@media (max-width: 768px) {
+  .nav__list {
+    align-items: stretch;
+  }
+
+  .nav__item--cta {
+    margin-top: var(--space-md);
+  }
+
+  .nav__link--cta {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}
+
+/* Foco visível nos campos do formulário (observação do Murilo no PR #3) */
+.contact__input:focus,
+.contact__textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.contact__input:focus-visible,
+.contact__textarea:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* 2.4 WhatsApp flutuante (só no celular) */
+.wa-float {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .wa-float {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 900; /* abaixo do cabeçalho/menu (1000) e do modal (2000) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
+  }
+
+  .wa-float--visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 200ms ease, transform 200ms ease, visibility 0s;
+  }
+
+  .wa-float:hover,
+  .wa-float:focus-visible {
+    background: var(--color-accent-light);
+    color: var(--color-on-accent);
+  }
+
+  .footer {
+    padding-bottom: 88px;
+  }
+}
+
+/* 2.5 Números com contexto verificável */
+.stats__number {
+  font-size: 2.5rem;
+  white-space: nowrap;
+}
+
+.stats__label {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0;
+}
+
+.stats__context {
+  margin-top: var(--space-xs);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.stats__prefix {
+  margin-right: 6px;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats__item {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .stats__prefix {
+    margin-right: 4px;
+    font-size: 1rem;
+  }
+}
+
+.stats__context a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 1024px) {
+  .stats__number {
+    font-size: 2.5rem;
+  }
+}
+
+/* 2.6 Galeria: duas cópias idênticas, espaço por margem (loop sem salto) */
+.showcase__track {
+  gap: 0;
+}
+
+.showcase__group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.showcase__img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin-right: var(--space-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__group + .showcase__group {
+    display: none;
+  }
+
+  .wa-float {
+    transition: none;
+  }
+}
+
+/* Revisão da Lara no PR #5 */
+/* Borda dos campos com 3:1 em repouso (WCAG 1.4.11); o foco continua verde */
+.contact__input:not(:focus),
+.contact__textarea:not(:focus) {
+  border-color: #64748b;
+}
+
+/* Área de toque de 44 px sem mudar o visual */
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lp-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Revisão do Murilo no PR #5: âncoras não ficam embaixo do header fixo */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Faixa de números com 3 itens (Furetti e Benta saíram como prova) */
+.stats__item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .stats__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stats__item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+/* ==========================================================================
+   PACOTE 3: ESTRUTURA DA HOME (spec Lara 3.x)
+   ========================================================================== */
+
+/* 3.3 Card compacto */
+.projects__grid {
+  gap: var(--space-xl);
+}
+
+.projects__more {
+  display: contents;
+}
+
+.projects__more[hidden] {
+  display: none;
+}
+
+.project-card__body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.project-card__tag {
+  margin-bottom: var(--space-sm);
+}
+
+.project-card__title {
+  font-size: 1.375rem;
+  margin-bottom: var(--space-sm);
+}
+
+.project-card__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.project-card__tech-item:nth-child(n+4) {
+  display: none;
+}
+
+.project-card__link {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.project-card__tech + .project-card__link {
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 767px) {
+  .project-card__tech-item:nth-child(n+3) {
+    display: none;
+  }
+}
+
+/* 3.4 Ver todos */
+.projects__more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-xl);
+}
+
+.projects__more-wrap[hidden] {
+  display: none;
+}
+
+.projects__more-btn {
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  background: transparent;
+  color: var(--color-accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.projects__more-btn:hover {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--color-accent-text-hover);
+}
+
+.project-card--fade {
+  animation: projFade 200ms ease both;
+}
+
+@keyframes projFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.project-card__title[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.project-card__title[tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* 3.5 CTA do meio */
+.projects__cta {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background: #0f1f1a;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--border-radius-lg);
+}
+
+.projects__cta[hidden] {
+  display: none;
+}
+
+.projects__cta-title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-xs);
+}
+
+.projects__cta-desc {
+  color: var(--color-text-muted);
+}
+
+.projects__cta-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-shrink: 0;
+}
+
+.projects__cta-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .projects__cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-lg);
+  }
+
+  .projects__cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+  }
+
+  .projects__cta-actions .cta__btn {
+    justify-content: center;
+  }
+
+  .projects__cta-link {
+    justify-content: center;
+  }
+}
+
+/* 3.7 Como funciona */
+.how__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+}
+
+.how__step {
+  position: relative;
+}
+
+.how__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-accent-text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.how__title {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-xs);
+}
+
+.how__text {
+  color: var(--color-text-muted);
+  max-width: 40ch;
+}
+
+.how__action {
+  margin-top: var(--space-xl);
+}
+
+@media (max-width: 767px) {
+  .how__steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .how__step {
+    padding-left: 56px;
+  }
+
+  .how__num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+  }
+
+  /* linha vertical ligando os números */
+  .how__step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: calc(-1 * var(--space-lg));
+    width: 2px;
+    background: var(--color-accent);
+  }
+
+  .how__title {
+    padding-top: 8px;
+  }
+
+  .how__action .cta__btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Seções mais curtas (3.1 meta de altura) */
+.section.how,
+.section.experience {
+  padding: var(--space-3xl) 0;
+}
+
+.section.how {
+  background: var(--color-bg);
+}
+
+.section.experience {
+  background: var(--color-surface);
+}
+
+/* 3.8 Experiência compacta: 3 colunas no desktop */
+@media (min-width: 1024px) {
+  .experience__timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    padding-left: 0;
+    margin-top: var(--space-xl);
+  }
+
+  .experience__timeline::before {
+    display: none;
+  }
+
+  .timeline-item {
+    margin-bottom: 0;
+    padding: var(--space-lg);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+  }
+
+  .timeline-item__dot {
+    display: none;
+  }
+}
+
+.timeline-item__role {
+  font-size: var(--text-xl);
+}
+
+.timeline-item__company {
+  margin-bottom: var(--space-sm);
+}
+
+/* 3.9 CTA final e Contato */
+.cta {
+  padding: var(--space-3xl) 0;
+}
+
+.cta__title {
+  margin-bottom: var(--space-md);
+}
+
+.cta__desc {
+  margin-bottom: var(--space-xl);
+}
+
+.contact__info {
+  gap: var(--space-sm);
+}
+
+.contact__item {
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-sm);
+  margin: 0 calc(-1 * var(--space-sm));
+  border-radius: var(--border-radius);
+}
+
+a.contact__item--link {
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--transition-fast);
+}
+
+a.contact__item--link:hover {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+a.contact__item--link .contact__item-value {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact__item-label {
+  margin-bottom: 0;
+}
+
+/* Meta de altura (3.1): ritmo de 64 px entre seções e card mais baixo no desktop */
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--space-3xl) 0;
+  }
+
+  .section__subtitle {
+    margin-bottom: var(--space-xl);
+  }
+
+  .projects__filters {
+    margin-bottom: var(--space-lg);
+  }
+
+  /* 3 colunas no desktop: 6 destaques em 2 linhas e o CTA do meio
+     (versão --end, depois do 6º card no HTML) ocupa a linha inteira abaixo. */
+  .projects__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .project-card__body {
+    padding: 20px var(--space-lg) var(--space-lg);
+  }
+
+  .project-card__title {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .contact__textarea {
+    min-height: 120px;
+  }
+}
+
+/* ==========================================================================
+   Revisão da Lara no PR #6
+   ========================================================================== */
+
+/* CTA do meio: uma versão por tamanho de tela, sempre só uma no leitor de tela */
+.projects__cta--end {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .projects__cta--mid {
+    display: none;
+  }
+
+  .projects__cta--end:not([hidden]) {
+    display: flex;
+  }
+}
+
+/* Chips: até 2 por card, rótulo inteiro, quebram de linha se precisar */
+.project-card__tech {
+  flex-wrap: wrap;
+}
+
+.project-card__tech-item {
+  white-space: normal;
+}
+
+.project-card__tech-item:nth-child(n+3) {
+  display: none;
+}
+
+/* "Ver site ao vivo" sempre no pé do card, alinhado entre cards da mesma fileira */
+.project-card__tech {
+  margin-bottom: var(--space-md);
+}
+
+.project-card__link,
+.project-card__tech + .project-card__link {
+  margin-top: auto;
+}
+
+/* Botão do WhatsApp do CTA do meio em 1 linha no celular */
+@media (max-width: 767px) {
+  .projects__cta-actions .cta__btn {
+    white-space: nowrap;
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+}
+
+/* Experiência mais curta */
+@media (max-width: 1023px) {
+  .timeline-item {
+    margin-bottom: var(--space-xl);
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .experience__timeline {
+    margin-top: 0;
+  }
+
+  .timeline-item {
+    padding: 20px var(--space-lg);
+  }
+}
+
+/* Links de texto com área de toque de 44 px sem mudar o layout */
+.stats__context a,
+.footer__text a {
+  padding: 14px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card--fade {
+    animation: none;
+  }
+}
+
+/* Rótulos longos do comparador ("Site que existia" / "Minha versão"):
+   cada um fica na sua metade e quebra linha em vez de encostar no outro */
+.project-card__label {
+  max-width: calc(50% - var(--space-md) - 8px);
+  line-height: 1.3;
+}
+
+.project-card__label--after {
+  text-align: right;
 }
