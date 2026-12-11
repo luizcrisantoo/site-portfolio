@@ -1922,3 +1922,23 @@ main:focus {
     transition: none;
   }
 }
+
+/* Revisão da Lara no PR #5 */
+/* Borda dos campos com 3:1 em repouso (WCAG 1.4.11); o foco continua verde */
+.contact__input:not(:focus),
+.contact__textarea:not(:focus) {
+  border-color: #64748b;
+}
+
+/* Área de toque de 44 px sem mudar o visual */
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lp-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
