@@ -937,7 +937,7 @@ h1, h2, h3, h4 {
 /* Secundário: contorno */
 .cta__btn--email {
   background: transparent;
-  border: 1.5px solid var(--color-accent);
+  border: 2px solid var(--color-accent);
   color: var(--color-accent-text);
 }
 
@@ -1238,6 +1238,21 @@ a.contact__item-value {
 
   .nav__list--open {
     right: 0;
+  }
+
+  /* Área de toque de 48px nos links do menu do celular */
+  .nav__list {
+    gap: var(--space-xs);
+  }
+
+  .nav__link {
+    display: block;
+    min-height: 48px;
+    padding: 12px 0;
+  }
+
+  .nav__link::after {
+    bottom: 8px;
   }
 
   .nav__toggle {
