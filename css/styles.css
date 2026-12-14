@@ -301,7 +301,6 @@ h1, h2, h3, h4 {
 .hero__cta:hover {
   background: var(--color-accent-light);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
   color: var(--color-on-accent);
 }
 
@@ -978,7 +977,6 @@ h1, h2, h3, h4 {
 
 .cta__btn--whatsapp:hover {
   background: var(--color-accent-light);
-  box-shadow: var(--shadow-glow);
   color: var(--color-on-accent);
 }
 
@@ -1114,7 +1112,6 @@ a.contact__item-value {
 .contact__submit:hover {
   background: var(--color-accent-light);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
 }
 
 .contact__submit:active {
@@ -1455,6 +1452,8 @@ a.contact__item-value {
 .lp-link {
   font-weight: 600;
   font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .lp-cases {
@@ -1813,6 +1812,11 @@ main:focus {
     background: var(--color-accent);
     border-color: var(--color-accent);
     color: var(--color-on-accent);
+  }
+
+  .nav__link--cta:hover {
+    background: var(--color-accent-light);
+    border-color: var(--color-accent-light);
   }
 
   .nav__link--cta:active {
