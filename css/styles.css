@@ -582,6 +582,13 @@ h1, h2, h3, h4 {
   transform: translateY(-2px);
 }
 
+.project-card__link:active {
+  background: var(--color-accent-active);
+  border-color: var(--color-accent-active);
+  color: var(--color-on-accent);
+  transform: none;
+}
+
 .project-card__link svg {
   transition: transform var(--transition-fast);
 }
@@ -601,7 +608,7 @@ h1, h2, h3, h4 {
 
 .filter-btn {
   background: transparent;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-control); /* 4,53:1 no fundo (parecer da Lara) */
   color: #cbd5e1;
   padding: var(--space-xs) var(--space-lg);
   min-height: 44px;
@@ -618,6 +625,11 @@ h1, h2, h3, h4 {
   color: var(--color-text-heading);
 }
 
+.filter-btn:active {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: var(--color-accent);
+}
+
 .filter-btn--active {
   background: var(--color-accent);
   border-color: var(--color-accent);
@@ -628,6 +640,12 @@ h1, h2, h3, h4 {
 .filter-btn--active:hover {
   background: var(--color-accent-light);
   border-color: var(--color-accent-light);
+  color: var(--color-on-accent);
+}
+
+.filter-btn--active:active {
+  background: var(--color-accent-active);
+  border-color: var(--color-accent-active);
   color: var(--color-on-accent);
 }
 
@@ -1104,9 +1122,10 @@ a.contact__item-value {
 }
 
 .contact__submit:disabled {
-  opacity: 0.6;
+  background: var(--color-accent-active); /* texto escuro 5,24:1, sem opacidade */
   cursor: wait;
   transform: none;
+  box-shadow: none;
 }
 
 /* ── 7b. MODAL ───────────────────────────────────────────────────────────── */
@@ -1716,6 +1735,12 @@ main:focus {
   color: var(--color-on-accent);
 }
 
+.hero__cta--secondary:active {
+  background: var(--color-accent-active);
+  border-color: var(--color-accent-active);
+  color: var(--color-on-accent);
+}
+
 .hero__signal {
   display: flex;
   width: fit-content;
@@ -1764,6 +1789,12 @@ main:focus {
   color: var(--color-on-accent);
 }
 
+.nav__link--cta:active {
+  background: var(--color-accent-active);
+  border-color: var(--color-accent-active);
+  color: var(--color-on-accent);
+}
+
 @media (max-width: 768px) {
   .nav__list {
     align-items: stretch;
@@ -1782,6 +1813,11 @@ main:focus {
     background: var(--color-accent);
     border-color: var(--color-accent);
     color: var(--color-on-accent);
+  }
+
+  .nav__link--cta:active {
+    background: var(--color-accent-active);
+    border-color: var(--color-accent-active);
   }
 }
 
@@ -1835,6 +1871,10 @@ main:focus {
   .wa-float:focus-visible {
     background: var(--color-accent-light);
     color: var(--color-on-accent);
+  }
+
+  .wa-float:active {
+    background: var(--color-accent-active);
   }
 
   .footer {
@@ -1942,6 +1982,12 @@ main:focus {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/* Hover clareia, como nos outros contornos (parecer da Lara) */
+.projects__cta-link:hover,
+.lp-link:hover {
+  color: var(--color-accent-text-hover);
 }
 
 /* Revisão do Murilo no PR #5: âncoras não ficam embaixo do header fixo */
@@ -2054,6 +2100,10 @@ section[id] {
 .projects__more-btn:hover {
   background: rgba(16, 185, 129, 0.12);
   color: var(--color-accent-text-hover);
+}
+
+.projects__more-btn:active {
+  background: rgba(16, 185, 129, 0.2);
 }
 
 .project-card--fade {

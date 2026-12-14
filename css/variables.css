@@ -25,6 +25,7 @@
   --color-on-accent:    #0a0a0f;   /* texto sobre o verde: 7,79:1 */
   --color-accent-text:  #34d399;   /* verde como texto/borda no fundo escuro */
   --color-accent-text-hover: #6ee7b7;
+  --color-border-control: #6b7a90; /* borda de controle: 4,53:1 no fundo */
   --color-focus:        #f8fafc;
 
   /* ── Texto ── */
