@@ -1237,14 +1237,15 @@ a.contact__item-value {
 }
 
 /* ── 10. ANIMAÇÕES (Scroll Reveal) ────────────────────────────────────────── */
+/* Só esconde quando o JS está ativo (classe .js no <html>, via js/js-enabled.js) */
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity var(--transition-slow), transform var(--transition-slow);
 }
 
-.reveal--visible {
+.js .reveal--visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1583,7 +1584,7 @@ main:focus {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
   }
@@ -1960,6 +1961,475 @@ section[id] {
 
   .stats__item:last-child:nth-child(odd) {
     grid-column: auto;
+  }
+}
+
+/* ==========================================================================
+   PACOTE 3: ESTRUTURA DA HOME (spec Lara 3.x)
+   ========================================================================== */
+
+/* 3.3 Card compacto */
+.projects__grid {
+  gap: var(--space-xl);
+}
+
+.projects__more {
+  display: contents;
+}
+
+.projects__more[hidden] {
+  display: none;
+}
+
+.project-card__body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.project-card__tag {
+  margin-bottom: var(--space-sm);
+}
+
+.project-card__title {
+  font-size: 1.375rem;
+  margin-bottom: var(--space-sm);
+}
+
+.project-card__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.project-card__tech-item:nth-child(n+4) {
+  display: none;
+}
+
+.project-card__link {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.project-card__tech + .project-card__link {
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 767px) {
+  .project-card__tech-item:nth-child(n+3) {
+    display: none;
+  }
+}
+
+/* 3.4 Ver todos */
+.projects__more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-xl);
+}
+
+.projects__more-wrap[hidden] {
+  display: none;
+}
+
+.projects__more-btn {
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  background: transparent;
+  color: var(--color-accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.projects__more-btn:hover {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--color-accent-text-hover);
+}
+
+.project-card--fade {
+  animation: projFade 200ms ease both;
+}
+
+@keyframes projFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.project-card__title[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.project-card__title[tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* 3.5 CTA do meio */
+.projects__cta {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background: #0f1f1a;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--border-radius-lg);
+}
+
+.projects__cta[hidden] {
+  display: none;
+}
+
+.projects__cta-title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-xs);
+}
+
+.projects__cta-desc {
+  color: var(--color-text-muted);
+}
+
+.projects__cta-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-shrink: 0;
+}
+
+.projects__cta-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .projects__cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-lg);
+  }
+
+  .projects__cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+  }
+
+  .projects__cta-actions .cta__btn {
+    justify-content: center;
+  }
+
+  .projects__cta-link {
+    justify-content: center;
+  }
+}
+
+/* 3.7 Como funciona */
+.how__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+}
+
+.how__step {
+  position: relative;
+}
+
+.how__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-accent-text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.how__title {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-xs);
+}
+
+.how__text {
+  color: var(--color-text-muted);
+  max-width: 40ch;
+}
+
+.how__action {
+  margin-top: var(--space-xl);
+}
+
+@media (max-width: 767px) {
+  .how__steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .how__step {
+    padding-left: 56px;
+  }
+
+  .how__num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+  }
+
+  /* linha vertical ligando os números */
+  .how__step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: calc(-1 * var(--space-lg));
+    width: 2px;
+    background: var(--color-accent);
+  }
+
+  .how__title {
+    padding-top: 8px;
+  }
+
+  .how__action .cta__btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Seções mais curtas (3.1 meta de altura) */
+.section.how,
+.section.experience {
+  padding: var(--space-3xl) 0;
+}
+
+.section.how {
+  background: var(--color-bg);
+}
+
+.section.experience {
+  background: var(--color-surface);
+}
+
+/* 3.8 Experiência compacta: 3 colunas no desktop */
+@media (min-width: 1024px) {
+  .experience__timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    padding-left: 0;
+    margin-top: var(--space-xl);
+  }
+
+  .experience__timeline::before {
+    display: none;
+  }
+
+  .timeline-item {
+    margin-bottom: 0;
+    padding: var(--space-lg);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+  }
+
+  .timeline-item__dot {
+    display: none;
+  }
+}
+
+.timeline-item__role {
+  font-size: var(--text-xl);
+}
+
+.timeline-item__company {
+  margin-bottom: var(--space-sm);
+}
+
+/* 3.9 CTA final e Contato */
+.cta {
+  padding: var(--space-3xl) 0;
+}
+
+.cta__title {
+  margin-bottom: var(--space-md);
+}
+
+.cta__desc {
+  margin-bottom: var(--space-xl);
+}
+
+.contact__info {
+  gap: var(--space-sm);
+}
+
+.contact__item {
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-sm);
+  margin: 0 calc(-1 * var(--space-sm));
+  border-radius: var(--border-radius);
+}
+
+a.contact__item--link {
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--transition-fast);
+}
+
+a.contact__item--link:hover {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+a.contact__item--link .contact__item-value {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact__item-label {
+  margin-bottom: 0;
+}
+
+/* Meta de altura (3.1): ritmo de 64 px entre seções e card mais baixo no desktop */
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--space-3xl) 0;
+  }
+
+  .section__subtitle {
+    margin-bottom: var(--space-xl);
+  }
+
+  .projects__filters {
+    margin-bottom: var(--space-lg);
+  }
+
+  /* 3 colunas no desktop: 6 destaques em 2 linhas e o CTA do meio
+     (versão --end, depois do 6º card no HTML) ocupa a linha inteira abaixo. */
+  .projects__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .project-card__body {
+    padding: 20px var(--space-lg) var(--space-lg);
+  }
+
+  .project-card__title {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .contact__textarea {
+    min-height: 120px;
+  }
+}
+
+/* ==========================================================================
+   Revisão da Lara no PR #6
+   ========================================================================== */
+
+/* CTA do meio: uma versão por tamanho de tela, sempre só uma no leitor de tela */
+.projects__cta--end {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .projects__cta--mid {
+    display: none;
+  }
+
+  .projects__cta--end:not([hidden]) {
+    display: flex;
+  }
+}
+
+/* Chips: até 2 por card, rótulo inteiro, quebram de linha se precisar */
+.project-card__tech {
+  flex-wrap: wrap;
+}
+
+.project-card__tech-item {
+  white-space: normal;
+}
+
+.project-card__tech-item:nth-child(n+3) {
+  display: none;
+}
+
+/* "Ver site ao vivo" sempre no pé do card, alinhado entre cards da mesma fileira */
+.project-card__tech {
+  margin-bottom: var(--space-md);
+}
+
+.project-card__link,
+.project-card__tech + .project-card__link {
+  margin-top: auto;
+}
+
+/* Botão do WhatsApp do CTA do meio em 1 linha no celular */
+@media (max-width: 767px) {
+  .projects__cta-actions .cta__btn {
+    white-space: nowrap;
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+}
+
+/* Experiência mais curta */
+@media (max-width: 1023px) {
+  .timeline-item {
+    margin-bottom: var(--space-xl);
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .experience__timeline {
+    margin-top: 0;
+  }
+
+  .timeline-item {
+    padding: 20px var(--space-lg);
+  }
+}
+
+/* Links de texto com área de toque de 44 px sem mudar o layout */
+.stats__context a,
+.footer__text a {
+  padding: 14px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card--fade {
+    animation: none;
   }
 }
 
