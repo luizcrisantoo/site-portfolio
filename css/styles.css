@@ -2555,3 +2555,188 @@ html:not(.js) .projects__filters {
 .lp-note a:hover {
   color: var(--color-accent-text-hover);
 }
+
+/* ── Aviso de cookies (js/analytics.js) ───────────────────────────────────
+   Fica embaixo, sem bloquear a página. Enquanto está aberto, a página ganha
+   espaço no fim e o botão do WhatsApp sobe (--consent-h vem do JS).
+   Sem JS ele nem é criado. */
+.consent {
+  position: fixed;
+  left: var(--space-md);
+  right: var(--space-md);
+  bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+  z-index: 950; /* acima do WhatsApp (900), abaixo do menu (1000) e do modal (2000) */
+  max-width: 760px;
+  margin-inline: auto;
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.consent[hidden] {
+  display: none;
+}
+
+.consent:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.consent__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.consent__copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.consent__current {
+  margin-bottom: var(--space-xs);
+  color: var(--color-text-heading);
+  font-weight: 700;
+}
+
+.consent__text {
+  color: var(--color-text);
+}
+
+.consent__current[hidden] {
+  display: none;
+}
+
+.consent__text a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent__text a:hover {
+  color: var(--color-accent-text-hover);
+}
+
+.consent__actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* Aceitar e Recusar: o mesmo botão, mesmo tamanho e mesmo peso */
+.consent__btn {
+  min-width: 112px;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--border-radius-sm);
+  background: transparent;
+  color: var(--color-accent-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.consent__btn:hover {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: var(--color-accent-light);
+  color: var(--color-accent-text-hover);
+}
+
+.consent__btn:active {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.consent__btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+html.has-consent {
+  scroll-padding-bottom: var(--consent-h, 0px);
+}
+
+html.has-consent body {
+  padding-bottom: var(--consent-h, 0px);
+}
+
+@media (max-width: 767px) {
+  .consent {
+    left: var(--space-sm);
+    right: var(--space-sm);
+    bottom: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
+    padding: var(--space-md);
+  }
+
+  .consent__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .consent__btn {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  html.has-consent .wa-float {
+    bottom: calc(16px + var(--consent-h, 0px) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent__btn {
+    transition: none;
+  }
+}
+
+/* Rodapé: botão "Preferências de cookies" com cara de link (some sem JS) */
+.footer__consent {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-light);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Área de toque maior sem empurrar a linha (o botão fica na mesma altura dos links) */
+.footer__consent::after {
+  content: '';
+  position: absolute;
+  inset: -12px 0;
+}
+
+.footer__consent:hover {
+  color: var(--color-accent-text-hover);
+}
+
+/* Rodapé: quebra entre os itens, nunca no meio de um link */
+.footer__text a,
+.footer__consent {
+  white-space: nowrap;
+}
+
+.footer [data-consent-show][hidden] {
+  display: none;
+}
+
+/* Aviso sob o botão do formulário: para onde vai a mensagem */
+.contact__note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.contact__note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

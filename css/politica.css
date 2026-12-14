@@ -1,0 +1,163 @@
+/* Hallmark · shape: Long Document · genre: editorial · theme: site atual (by request: briefing pede o estilo do site existente, sem deal) · job: ler a política e escolher os cookies · draw: none
+ * hero: Settled, título, data e o resumo em 4 itens · nav: o header do site · footer: o footer do site · imagery: none (página de texto) · signature: a tabela do que é coletado, para quê e com quem passa · site: dark, verde
+ * axes: dark/sans/green · posture: quiet · contrast: pass · fold: pass · copy: verbatim (texto da Carol, 14/12, decisões preenchidas) · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V1 · weakest: V, página sem imagem; o texto é o material */
+/* Hallmark · waive 59 · gaps between policy sections · mesmo ritmo do guia do CFM, a linha fina entre seções separa os temas */
+/* Hallmark · waive 26a · focus-visible vem de styles.css (a:focus-visible, .consent__btn:focus-visible); o lint lê só esta página */
+/* Hallmark · waive 34 · overflow-x do html/body é regra global do site em styles.css, fora do escopo deste PR */
+/* Hallmark · waive 63 · rodapé copiado igual ao das outras páginas, pedido do briefing */
+/* Hallmark · waive 78 · section heads 24px under hero head · documento longo de texto: títulos no tamanho do guia para leitura no celular */
+
+/* ==========================================================================
+   POLITICA.CSS: página /politica-de-privacidade/ (só esta página carrega)
+   Reaproveita o layout de leitura do guia (guia.css) e os tokens do site.
+   ========================================================================== */
+
+/* Resumo do topo: os mesmos marcadores das seções */
+.policy__summary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.policy__summary li {
+  position: relative;
+  padding-left: var(--space-lg);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.policy__summary li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* Tabela: o que é coletado, para quê e com quem passa */
+.policy__table-wrap {
+  margin-bottom: var(--space-lg);
+}
+
+.policy__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.policy__table th,
+.policy__table td {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.policy__table thead th {
+  background: var(--color-surface);
+  color: var(--color-text-heading);
+  font-weight: 700;
+}
+
+.policy__table tbody th {
+  color: var(--color-text-heading);
+  font-weight: 700;
+}
+
+/* No desktop largo a tabela sai da coluna de texto para as 5 colunas respirarem */
+@media (min-width: 1024px) {
+  .policy__table-wrap {
+    --policy-table-w: min(960px, 100vw - 4rem);
+    width: var(--policy-table-w);
+    margin-left: calc((100% - var(--policy-table-w)) / 2);
+  }
+}
+
+/* Até 1023px cada linha vira um bloco, com o nome da coluna antes do valor */
+@media (max-width: 1023px) {
+  .policy__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .policy__table,
+  .policy__table tbody,
+  .policy__table tr,
+  .policy__table th,
+  .policy__table td {
+    display: block;
+  }
+
+  .policy__table tr {
+    margin-bottom: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
+    background: var(--color-surface);
+  }
+
+  .policy__table th,
+  .policy__table td {
+    border: 0;
+  }
+
+  .policy__table tbody th {
+    font-size: var(--text-base);
+    padding-top: var(--space-md);
+  }
+
+  .policy__table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+
+  .policy__table tbody th::before {
+    content: none;
+  }
+}
+
+.policy__table-wrap + p,
+.guide__section ul + p {
+  margin-top: var(--space-md);
+}
+
+.guide__section p + p {
+  margin-top: var(--space-md);
+}
+
+.policy .guide__section p + ul {
+  margin-top: var(--space-sm);
+}
+
+/* Linha de leitura em torno de 70 caracteres no desktop.
+   Na Satoshi o "0" é largo (1ch = 11px a 16px), então 62ch dava 93 caracteres;
+   32rem dá cerca de 70. */
+.policy .guide__section :is(p, li) {
+  max-width: 32rem;
+}
+
+.policy .guide__section code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--color-text-heading);
+}
+
+.policy__consent {
+  margin-top: var(--space-md);
+}
+
+.policy [data-consent-show][hidden] {
+  display: none;
+}
