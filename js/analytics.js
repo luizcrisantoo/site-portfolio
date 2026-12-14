@@ -33,17 +33,26 @@
     wait_for_update: 500
   });
 
+  // A escolha vale 12 meses; depois o aviso aparece de novo
+  var MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
+
   var state = readChoice(); // 'granted', 'denied' ou null
   var loaded = false;
   var configured = false;
 
   function readChoice() {
+    var saved;
     try {
-      var saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
-      if (saved && (saved.analytics === 'granted' || saved.analytics === 'denied')) {
-        return saved.analytics;
-      }
-    } catch (e) { /* localStorage bloqueado ou valor inválido */ }
+      saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+    } catch (e) { return null; /* localStorage bloqueado ou valor inválido */ }
+    if (!saved) return null;
+    var time = saved.date ? new Date(saved.date).getTime() : NaN;
+    var valid = (saved.analytics === 'granted' || saved.analytics === 'denied') &&
+      !isNaN(time) && Date.now() - time <= MAX_AGE_MS;
+    if (valid) return saved.analytics;
+    // Vencida, sem data ou inválida: conta como sem escolha
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { /* sem acesso */ }
+    clearGaCookies();
     return null;
   }
 

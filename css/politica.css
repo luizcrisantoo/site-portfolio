@@ -72,8 +72,17 @@
   font-weight: 700;
 }
 
-/* No celular cada linha vira um bloco, com o nome da coluna antes do valor */
-@media (max-width: 767px) {
+/* No desktop largo a tabela sai da coluna de texto para as 5 colunas respirarem */
+@media (min-width: 1024px) {
+  .policy__table-wrap {
+    --policy-table-w: min(960px, 100vw - 4rem);
+    width: var(--policy-table-w);
+    margin-left: calc((100% - var(--policy-table-w)) / 2);
+  }
+}
+
+/* Até 1023px cada linha vira um bloco, com o nome da coluna antes do valor */
+@media (max-width: 1023px) {
   .policy__table thead {
     position: absolute;
     width: 1px;
@@ -126,6 +135,17 @@
 
 .guide__section p + p {
   margin-top: var(--space-md);
+}
+
+.policy .guide__section p + ul {
+  margin-top: var(--space-sm);
+}
+
+/* Linha de leitura em torno de 70 caracteres no desktop.
+   Na Satoshi o "0" é largo (1ch = 11px a 16px), então 62ch dava 93 caracteres;
+   32rem dá cerca de 70. */
+.policy .guide__section :is(p, li) {
+  max-width: 32rem;
 }
 
 /* [DECISÃO DO LUIZ]: marcador visível na prévia até ele preencher */

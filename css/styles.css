@@ -2697,7 +2697,8 @@ html.has-consent body {
 
 /* Rodapé: botão "Preferências de cookies" com cara de link (some sem JS) */
 .footer__consent {
-  padding: 14px 0;
+  position: relative;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--color-accent-light);
@@ -2707,8 +2708,21 @@ html.has-consent body {
   cursor: pointer;
 }
 
+/* Área de toque maior sem empurrar a linha (o botão fica na mesma altura dos links) */
+.footer__consent::after {
+  content: '';
+  position: absolute;
+  inset: -12px 0;
+}
+
 .footer__consent:hover {
   color: var(--color-accent-text-hover);
+}
+
+/* Rodapé: quebra entre os itens, nunca no meio de um link */
+.footer__text a,
+.footer__consent {
+  white-space: nowrap;
 }
 
 .footer [data-consent-show][hidden] {
