@@ -18,7 +18,7 @@ Site estático (HTML, CSS e JavaScript puro, sem etapa de build) hospedado na **
 | `sitemap.xml` | Lista as páginas. Atualize o `lastmod` quando a página mudar. |
 | `llms.txt` | Resumo do site para assistentes de IA. |
 
-**Atenção à CSP:** o site só carrega arquivos do próprio domínio. Se um dia entrar script, fonte ou imagem de outro domínio (ex.: Google Analytics), adicione o domínio no `_headers` ou ele será bloqueado. O formulário envia para `formsubmit.co`, que já está liberado em `connect-src` e `form-action`.
+**Atenção à CSP:** o site só carrega arquivos do próprio domínio, com duas exceções liberadas no `_headers`: o formulário envia para `formsubmit.co` (`connect-src` e `form-action`) e o Google Analytics 4 (`js/analytics.js`, só depois do aceite no aviso de cookies) usa `www.googletagmanager.com` em `script-src`, `*.google-analytics.com`, `*.analytics.google.com` e `*.googletagmanager.com` em `connect-src`, e `*.google-analytics.com` e `*.googletagmanager.com` em `img-src`. Qualquer outro domínio precisa entrar no `_headers` ou será bloqueado. Nada de script inline nem `'unsafe-inline'`.
 
 ## Fontes
 

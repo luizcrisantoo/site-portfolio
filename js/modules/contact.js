@@ -25,10 +25,11 @@ const ContactModule = (function () {
       statusEl.classList.toggle('contact__status--error', !!isError);
     }
 
-    function link(href, label) {
+    function link(href, label, gaLocation) {
       var a = document.createElement('a');
       a.href = href;
       a.textContent = label;
+      if (gaLocation) a.setAttribute('data-ga-location', gaLocation);
       if (href.indexOf('http') === 0) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
@@ -43,7 +44,7 @@ const ContactModule = (function () {
       statusEl.classList.add('contact__status--error');
       statusEl.append(
         'Não consegui enviar agora. Tente de novo ou me chame no WhatsApp, ',
-        link('https://wa.me/5581998080009', '(81) 99808-0009'),
+        link('https://wa.me/5581998080009', '(81) 99808-0009', 'contato'),
         ', ou por ',
         link('mailto:luiz.crisanto@gmail.com', 'e-mail'),
         '.'
@@ -97,6 +98,8 @@ const ContactModule = (function () {
         if (result.body.success || result.status === 200) {
           form.reset();
           setStatus('Mensagem enviada. Vou responder em breve.');
+          // GA4: só depois do envio confirmado, e só com consentimento (analytics.js)
+          if (window.lcTrack) window.lcTrack('form_submit', { form_name: 'contato' });
           openModal(modal);
         } else {
           throw new Error('Erro no envio');
