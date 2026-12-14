@@ -10,7 +10,8 @@
 
 ## Projetos
 
-- Saúde: Clínica Ortopédica de Olinda (Clifor), Novo Lar Geriátrico, Clínica Ortopédica do Recife, Angiocenter, Dr. Marcelo Crisanto, Dr. Marcio Crisanto
+- Saúde: Clínica Ortopédica de Olinda (Clifor), Novo Lar Geriátrico, Clínica Ortopédica do Recife
+- Saúde, projetos para familiares: Angiocenter (Dr. Marco Crisanto), Dr. Marcelo Crisanto, Dr. Marcio Crisanto
 - Gastronomia (projetos de portfólio): Furetti Cucina, Don Chingón, Benta Brigaderia
 - E-commerce: Suplementos Express
 - Projeto próprio: Constante (aplicativo web)
