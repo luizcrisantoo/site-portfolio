@@ -51,7 +51,7 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
         analytics: value,
-        date: new Date().toISOString().slice(0, 10)
+        date: new Date().toISOString() // data e hora da escolha, prova do consentimento
       }));
     } catch (e) { /* sem localStorage: vale só nesta página */ }
   }
@@ -171,6 +171,8 @@
         '<div class="consent__copy">' +
           '<p class="consent__current" data-consent-current hidden></p>' +
           '<p class="consent__text">Eu uso o Google Analytics (com cookies) para medir visitas e cliques e melhorar o site. Só começa se você aceitar, e nada é usado para anúncio. ' +
+            // DECISÃO DO LUIZ: trocar o marcador por 2 ou 14 (o mesmo valor da política, seção 3)
+            'Os dados ficam com o Google por <mark class="consent__decision">[DECISÃO DO LUIZ: 2 ou 14]</mark> meses. ' +
             '<a href="/politica-de-privacidade/">Política de privacidade</a></p>' +
         '</div>' +
         '<div class="consent__actions">' +

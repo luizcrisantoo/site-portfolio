@@ -2714,3 +2714,23 @@ html.has-consent body {
 .footer [data-consent-show][hidden] {
   display: none;
 }
+
+/* [DECISÃO DO LUIZ] no aviso de cookies: marcador visível até o Luiz preencher */
+.consent__decision {
+  padding: 0 var(--space-xs);
+  border-radius: 4px;
+  background: var(--color-label-before);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+
+/* Aviso opcional sob o botão do formulário (depende de decisão do Luiz) */
+.contact__note {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.contact__note[hidden] {
+  display: none;
+}
