@@ -1,0 +1,308 @@
+/* Hallmark · shape: Long Document · genre: editorial · theme: site atual (variables.css, sem deal: briefing pede o visual existente) · job: ler e chamar no WhatsApp · draw: none
+ * hero: Settled, título e aviso · nav: o header do site · footer: o footer do site · imagery: none (guia de texto) · signature: o aviso e a lista de artigos citados · site: dark, verde
+ * axes: dark/sans/green · posture: quiet · contrast: pass · fold: pass · copy: verbatim (texto aprovado pela Carol e pelo Luiz) · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V1 · weakest: V, guia sem imagem; o texto é o material */
+/* Hallmark · waive 39b · a.cta__btn 58px · botão WhatsApp é o componente do site, igual na página de clínicas e na home */
+/* Hallmark · waive 59 · gaps 49px between guide sections · guia de leitura contínua, a linha fina entre seções separa os temas */
+/* Hallmark · waive 78 · section heads 24px under hero head · guia longo de texto: títulos de seção no tamanho do site para leitura no celular */
+
+/* ==========================================================================
+   GUIA.CSS: página /guia-cfm-site-clinica/ (só esta página carrega)
+   Usa só os tokens de variables.css e os componentes de styles.css.
+   ========================================================================== */
+
+.guide__narrow {
+  max-width: 760px;
+}
+
+.guide__hero {
+  padding-bottom: var(--space-xl);
+}
+
+/* Trilha: Início / Sites para clínicas / Guia do CFM */
+.guide__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.guide__crumbs li + li::before {
+  content: '/';
+  margin-right: var(--space-sm);
+  color: var(--color-border);
+}
+
+.guide__crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.guide__crumbs a:hover {
+  color: var(--color-accent-text-hover);
+}
+
+.guide__crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.guide__title {
+  text-wrap: balance;
+  max-width: 22ch;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.guide__updated {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.guide__lead {
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-bottom: var(--space-lg);
+}
+
+.guide__notice {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--border-radius-sm);
+  color: var(--color-text);
+}
+
+.guide__notice strong {
+  color: var(--color-text-heading);
+}
+
+/* Índice: fechado por padrão, abre no toque (sem JavaScript) */
+.guide__toc {
+  margin-bottom: var(--space-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.guide__toc summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  font-weight: 700;
+  color: var(--color-text-heading);
+  cursor: pointer;
+  border-radius: var(--border-radius);
+}
+
+.guide__toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide__toc summary {
+  list-style: none;
+  justify-content: space-between;
+}
+
+/* Seta que indica abrir e fechar */
+.guide__toc summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  transform: rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.guide__toc[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.guide__toc summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.guide__toc ol {
+  margin: 0;
+  padding: 0 var(--space-lg) var(--space-md) calc(var(--space-lg) + 1.25em);
+  color: var(--color-text-muted);
+}
+
+.guide__toc li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--color-accent-text);
+}
+
+.guide__toc li a:hover {
+  color: var(--color-accent-text-hover);
+}
+
+/* Seções do guia */
+.guide__section {
+  padding-top: var(--space-xl);
+}
+
+.guide__section + .guide__section,
+.guide__aside + .guide__section {
+  margin-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.guide__h2 {
+  text-wrap: balance;
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-md);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.guide__section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.guide__section li {
+  position: relative;
+  padding-left: var(--space-lg);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.guide__section li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.guide__section p {
+  line-height: 1.7;
+}
+
+.guide__section strong {
+  color: var(--color-text-heading);
+}
+
+.guide__body a:not(.cta__btn) {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.guide__body a:not(.cta__btn):hover {
+  color: var(--color-accent-text-hover);
+}
+
+.guide__body a:focus-visible,
+.guide__crumbs a:focus-visible,
+.guide__toc a:focus-visible,
+.guide__cta a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Toque: o link escurece um pouco enquanto é pressionado */
+.guide__body a:not(.cta__btn):active,
+.guide__crumbs a:active,
+.guide__toc a:active,
+.guide__cta .cta__desc a:active,
+.guide__toc summary:active {
+  color: var(--color-accent-active);
+}
+
+/* Link do meio para /sites-para-clinicas/ */
+.guide__aside {
+  margin: var(--space-xl) 0 0;
+  padding: var(--space-lg);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.guide__aside p {
+  line-height: 1.7;
+}
+
+/* Fecho: usa o bloco .cta do site, com texto alinhado à esquerda */
+.guide__cta {
+  margin-top: var(--space-3xl);
+}
+
+.guide__cta .cta__content {
+  text-align: left;
+}
+
+.guide__cta .cta__title {
+  text-wrap: balance;
+}
+
+.guide__cta .cta__desc {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: var(--space-md);
+}
+
+.guide__cta .cta__desc a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.guide__cta .cta__actions {
+  justify-content: flex-start;
+  margin-top: var(--space-lg);
+}
+
+.guide__sources {
+  padding: var(--space-xl) 0 var(--space-2xl);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 639px) {
+  .guide__h2 {
+    font-size: var(--text-xl);
+  }
+
+  .guide__lead {
+    font-size: var(--text-base);
+  }
+
+  .guide__section {
+    padding-top: var(--space-lg);
+  }
+
+  .guide__cta {
+    margin-top: var(--space-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide__toc summary::after {
+    transition: none;
+  }
+}

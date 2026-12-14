@@ -6,6 +6,7 @@
 
 - [Início](https://www.devluizcrisanto.com.br/): portfólio com os projetos, experiência e contato.
 - [Sites para clínicas e consultórios](https://www.devluizcrisanto.com.br/sites-para-clinicas/): serviço para clínicas e consultórios de Recife, com 6 projetos de saúde.
+- [Guia: site de clínica e as regras do CFM](https://www.devluizcrisanto.com.br/guia-cfm-site-clinica/): o que a Resolução CFM nº 2.336/2023 permite e proíbe no site de médico ou clínica (dados obrigatórios, preço, fotos, depoimentos e promessas). Atualizado em dezembro de 2026; não substitui a orientação do CRM ou de um advogado.
 
 ## Projetos
 

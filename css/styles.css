@@ -2484,3 +2484,20 @@ html:not(.js) .projects__filters {
   letter-spacing: .04em;
   padding: 4px 10px;
 }
+
+/* Link discreto para o guia do CFM (página de clínicas) */
+.lp-note {
+  margin-top: var(--space-xl);
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+}
+
+.lp-note a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.lp-note a:hover {
+  color: var(--color-accent-text-hover);
+}
