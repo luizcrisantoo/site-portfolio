@@ -91,11 +91,12 @@ const ContactModule = (function () {
       })
       .then(function (response) {
         return response.json().then(function (json) {
-          return { status: response.status, body: json };
+          return { ok: response.ok, body: json };
         });
       })
       .then(function (result) {
-        if (result.body.success || result.status === 200) {
+        // O formsubmit/ajax responde {"success":"true"} (texto). "false", false ou erro HTTP = falha.
+        if (result.ok && result.body && String(result.body.success) === 'true') {
           form.reset();
           setStatus('Mensagem enviada. Vou responder em breve.');
           // GA4: só depois do envio confirmado, e só com consentimento (analytics.js)

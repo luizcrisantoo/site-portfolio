@@ -1,6 +1,6 @@
 /* Hallmark · shape: Long Document · genre: editorial · theme: site atual (by request: briefing pede o estilo do site existente, sem deal) · job: ler a política e escolher os cookies · draw: none
  * hero: Settled, título, data e o resumo em 4 itens · nav: o header do site · footer: o footer do site · imagery: none (página de texto) · signature: a tabela do que é coletado, para quê e com quem passa · site: dark, verde
- * axes: dark/sans/green · posture: quiet · contrast: pass · fold: pass · copy: verbatim (texto da Carol, 14/12; marcadores [DECISÃO DO LUIZ] visíveis até ele preencher) · v2.0.0 */
+ * axes: dark/sans/green · posture: quiet · contrast: pass · fold: pass · copy: verbatim (texto da Carol, 14/12, decisões preenchidas) · v2.0.0 */
 /* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V1 · weakest: V, página sem imagem; o texto é o material */
 /* Hallmark · waive 59 · gaps between policy sections · mesmo ritmo do guia do CFM, a linha fina entre seções separa os temas */
 /* Hallmark · waive 26a · focus-visible vem de styles.css (a:focus-visible, .consent__btn:focus-visible); o lint lê só esta página */
@@ -146,15 +146,6 @@
    32rem dá cerca de 70. */
 .policy .guide__section :is(p, li) {
   max-width: 32rem;
-}
-
-/* [DECISÃO DO LUIZ]: marcador visível na prévia até ele preencher */
-.policy__decision {
-  padding: 0 var(--space-xs);
-  border-radius: 4px;
-  background: var(--color-label-before);
-  color: var(--color-on-accent);
-  font-weight: 700;
 }
 
 .policy .guide__section code {
