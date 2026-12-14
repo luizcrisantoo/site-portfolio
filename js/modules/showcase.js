@@ -12,11 +12,40 @@ const ShowcaseModule = (function () {
     var track = document.querySelector('.showcase__track');
     if (!track) return;
 
+    var section = track.closest('.showcase');
+    var pauseBtn = section && section.querySelector('.showcase__pause');
+
+    // Botão de pausa (WCAG 2.2.2): o estado fica em aria-pressed e na classe da seção
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', function () {
+        var paused = pauseBtn.getAttribute('aria-pressed') !== 'true';
+        pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        section.classList.toggle('showcase--paused', paused);
+      });
+    }
+
+    // Movimento reduzido: a galeria vira faixa rolável, então precisa ser
+    // alcançável pelo teclado e se anunciar como região.
+    if (section && window.matchMedia) {
+      var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var syncScrollable = function () {
+        if (mq.matches) {
+          section.setAttribute('role', 'region');
+          section.setAttribute('tabindex', '0');
+        } else {
+          section.removeAttribute('role');
+          section.removeAttribute('tabindex');
+        }
+      };
+      syncScrollable();
+      if (mq.addEventListener) mq.addEventListener('change', syncScrollable);
+    }
+
     track.addEventListener('mouseenter', function () {
       track.style.animationPlayState = 'paused';
     });
     track.addEventListener('mouseleave', function () {
-      track.style.animationPlayState = 'running';
+      track.style.animationPlayState = '';
     });
   }
 
