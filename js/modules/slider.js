@@ -41,7 +41,10 @@ const SliderModule = (function () {
     // ── Texto lido pelo leitor de tela (Antes à esquerda, Depois à direita) ──
     function updateValueText(value) {
       const v = Math.round(value);
-      range.setAttribute('aria-valuetext', 'Mostrando ' + v + '% do antes e ' + (100 - v) + '% do depois');
+      // Rótulos por card (data-before-text / data-after-text); padrão: antes e depois
+      const beforeText = range.getAttribute('data-before-text') || 'do antes';
+      const afterText  = range.getAttribute('data-after-text') || 'do depois';
+      range.setAttribute('aria-valuetext', 'Mostrando ' + v + '% ' + beforeText + ' e ' + (100 - v) + '% ' + afterText);
     }
 
     // ── Input event (funciona com mouse, touch e teclado) ──

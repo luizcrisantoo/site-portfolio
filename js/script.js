@@ -13,4 +13,5 @@ document.addEventListener('DOMContentLoaded', function () {
   if (window.FilterModule)    window.FilterModule.init();
   if (window.ShowcaseModule)  window.ShowcaseModule.init();
   if (window.ContactModule)   window.ContactModule.init();
+  if (window.WaFloatModule)   window.WaFloatModule.init();
 });

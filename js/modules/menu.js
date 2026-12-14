@@ -1,5 +1,8 @@
 /* ==========================================================================
    MENU.JS — Navegação mobile (hambúrguer)
+
+   - Abre e fecha pelo botão; o rótulo acompanha o estado
+   - Fecha ao clicar num link, ao clicar fora e com Esc (foco volta ao botão)
    ========================================================================== */
 
 const MenuModule = (function () {
@@ -11,27 +14,40 @@ const MenuModule = (function () {
 
     if (!toggle || !navList) return;
 
-    toggle.addEventListener('click', function () {
-      const isOpen = navList.classList.toggle('nav__list--open');
-      toggle.classList.toggle('nav__toggle--active');
+    function setOpen(isOpen) {
+      navList.classList.toggle('nav__list--open', isOpen);
+      toggle.classList.toggle('nav__toggle--active', isOpen);
       toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    function isOpen() {
+      return navList.classList.contains('nav__list--open');
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!isOpen());
     });
 
     // Fechar menu ao clicar em um link
     navList.querySelectorAll('.nav__link').forEach(function (link) {
       link.addEventListener('click', function () {
-        navList.classList.remove('nav__list--open');
-        toggle.classList.remove('nav__toggle--active');
-        toggle.setAttribute('aria-expanded', 'false');
+        setOpen(false);
       });
     });
 
     // Fechar menu ao clicar fora
     document.addEventListener('click', function (e) {
-      if (!navList.contains(e.target) && !toggle.contains(e.target)) {
-        navList.classList.remove('nav__list--open');
-        toggle.classList.remove('nav__toggle--active');
-        toggle.setAttribute('aria-expanded', 'false');
+      if (isOpen() && !navList.contains(e.target) && !toggle.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    // Fechar com Esc e devolver o foco ao botão
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) {
+        setOpen(false);
+        toggle.focus();
       }
     });
   }
