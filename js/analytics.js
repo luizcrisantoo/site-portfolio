@@ -171,8 +171,7 @@
         '<div class="consent__copy">' +
           '<p class="consent__current" data-consent-current hidden></p>' +
           '<p class="consent__text">Eu uso o Google Analytics (com cookies) para medir visitas e cliques e melhorar o site. Só começa se você aceitar, e nada é usado para anúncio. ' +
-            // DECISÃO DO LUIZ: trocar o marcador por 2 ou 14 (o mesmo valor da política, seção 3)
-            'Os dados ficam com o Google por <mark class="consent__decision">[DECISÃO DO LUIZ: 2 ou 14]</mark> meses. ' +
+            'Os dados ficam com o Google por 14 meses. ' +
             '<a href="/politica-de-privacidade/">Política de privacidade</a></p>' +
         '</div>' +
         '<div class="consent__actions">' +

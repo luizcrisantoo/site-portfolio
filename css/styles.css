@@ -2715,22 +2715,14 @@ html.has-consent body {
   display: none;
 }
 
-/* [DECISÃO DO LUIZ] no aviso de cookies: marcador visível até o Luiz preencher */
-.consent__decision {
-  padding: 0 var(--space-xs);
-  border-radius: 4px;
-  background: var(--color-label-before);
-  color: var(--color-on-accent);
-  font-weight: 700;
-}
-
-/* Aviso opcional sob o botão do formulário (depende de decisão do Luiz) */
+/* Aviso sob o botão do formulário: para onde vai a mensagem */
 .contact__note {
-  margin-top: var(--space-sm);
+  margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
-.contact__note[hidden] {
-  display: none;
+.contact__note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
