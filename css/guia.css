@@ -157,8 +157,7 @@
   padding-top: var(--space-xl);
 }
 
-.guide__section + .guide__section,
-.guide__aside + .guide__section {
+.guide__section + .guide__section {
   margin-top: var(--space-md);
   border-top: 1px solid var(--color-border);
 }
@@ -230,19 +229,6 @@
 .guide__cta .cta__desc a:active,
 .guide__toc summary:active {
   color: var(--color-accent-active);
-}
-
-/* Link do meio para /sites-para-clinicas/ */
-.guide__aside {
-  margin: var(--space-xl) 0 0;
-  padding: var(--space-lg);
-  background: var(--color-surface-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius);
-}
-
-.guide__aside p {
-  line-height: 1.7;
 }
 
 /* Fecho: usa o bloco .cta do site, com texto alinhado à esquerda */
