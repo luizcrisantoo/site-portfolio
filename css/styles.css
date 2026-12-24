@@ -2005,6 +2005,14 @@ main:focus {
   max-width: 600px;
 }
 
+/* Link dentro da frase: sem a caixa de 44px do .lp-link, que abria um buraco
+   entre as linhas; o padding vertical mantém a área de toque sem mexer no layout */
+.projects__guia .lp-link {
+  display: inline;
+  min-height: 0;
+  padding-block: 12px;
+}
+
 /* Revisão do Murilo no PR #5: âncoras não ficam embaixo do header fixo */
 section[id] {
   scroll-margin-top: 80px;
