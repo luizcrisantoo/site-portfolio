@@ -2736,6 +2736,22 @@ html.has-consent body {
   white-space: nowrap;
 }
 
+/* Cada link do rodapé ocupa a linha inteira (44px) como área de toque, sem
+   invadir a linha de cima ou de baixo quando o rodapé quebra no celular */
+.footer__text {
+  line-height: 44px;
+}
+
+.footer__text a,
+.footer__consent {
+  display: inline-block;
+  padding: 0;
+}
+
+.footer__consent::after {
+  content: none;
+}
+
 .footer [data-consent-show][hidden] {
   display: none;
 }
