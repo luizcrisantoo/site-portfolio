@@ -2744,8 +2744,8 @@ html.has-consent body {
   white-space: nowrap;
 }
 
-/* Cada link do rodapé ocupa a linha inteira (44px) como área de toque, sem
-   invadir a linha de cima ou de baixo quando o rodapé quebra no celular */
+/* Área de toque de 44px em cada link do rodapé (altura da linha), sem
+   invadir a linha de cima ou de baixo */
 .footer__text {
   line-height: 44px;
 }
@@ -2758,6 +2758,21 @@ html.has-consent body {
 
 .footer__consent::after {
   content: none;
+}
+
+/* Celular: os 3 links em linhas próprias (44px cada), sem os "·" entre eles
+   (parecer da Lara no PR #15). Desktop continua numa linha só. */
+@media (max-width: 767px) {
+  .footer__link,
+  .footer__consent {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .footer__sep--wide {
+    display: none;
+  }
 }
 
 .footer [data-consent-show][hidden] {
