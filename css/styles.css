@@ -1212,7 +1212,6 @@ a.contact__item-value {
 .modal__btn:hover {
   background: var(--color-accent-light);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
 }
 
 .modal__btn:active {
@@ -1994,6 +1993,26 @@ main:focus {
   color: var(--color-accent-text-hover);
 }
 
+/* Link para o guia do CFM na área de projetos da home */
+.projects .section__subtitle:has(+ .projects__guia) {
+  margin-bottom: var(--space-md);
+}
+
+.projects__guia {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2xl);
+  max-width: 600px;
+}
+
+/* Link dentro da frase: sem a caixa de 44px do .lp-link, que abria um buraco
+   entre as linhas; o padding vertical mantém a área de toque sem mexer no layout */
+.projects__guia .lp-link {
+  display: inline;
+  min-height: 0;
+  padding-block: 12px;
+}
+
 /* Revisão do Murilo no PR #5: âncoras não ficam embaixo do header fixo */
 section[id] {
   scroll-margin-top: 80px;
@@ -2723,6 +2742,39 @@ html.has-consent body {
 .footer__text a,
 .footer__consent {
   white-space: nowrap;
+}
+
+/* Área de toque de 44px em cada link do rodapé (altura da linha), sem
+   invadir a linha de cima ou de baixo */
+.footer__text {
+  line-height: 44px;
+}
+
+.footer__text a,
+.footer__consent {
+  display: inline-block;
+  padding: 0;
+}
+
+.footer__consent::after {
+  content: none;
+}
+
+/* Celular: "Recife, PE · 2026" e os 3 links em linhas próprias (44px cada),
+   sem "·" sobrando no fim da linha (parecer da Lara no PR #15).
+   Desktop continua numa linha só. */
+@media (max-width: 767px) {
+  .footer__place,
+  .footer__text .footer__link,
+  .footer__consent {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .footer__sep--wide {
+    display: none;
+  }
 }
 
 .footer [data-consent-show][hidden] {
