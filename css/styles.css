@@ -1212,7 +1212,6 @@ a.contact__item-value {
 .modal__btn:hover {
   background: var(--color-accent-light);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
 }
 
 .modal__btn:active {
@@ -1992,6 +1991,18 @@ main:focus {
 .projects__cta-link:hover,
 .lp-link:hover {
   color: var(--color-accent-text-hover);
+}
+
+/* Link para o guia do CFM na área de projetos da home */
+.projects .section__subtitle:has(+ .projects__guia) {
+  margin-bottom: var(--space-md);
+}
+
+.projects__guia {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2xl);
+  max-width: 600px;
 }
 
 /* Revisão do Murilo no PR #5: âncoras não ficam embaixo do header fixo */
