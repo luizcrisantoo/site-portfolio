@@ -2760,10 +2760,12 @@ html.has-consent body {
   content: none;
 }
 
-/* Celular: os 3 links em linhas próprias (44px cada), sem os "·" entre eles
-   (parecer da Lara no PR #15). Desktop continua numa linha só. */
+/* Celular: "Recife, PE · 2026" e os 3 links em linhas próprias (44px cada),
+   sem "·" sobrando no fim da linha (parecer da Lara no PR #15).
+   Desktop continua numa linha só. */
 @media (max-width: 767px) {
-  .footer__link,
+  .footer__place,
+  .footer__text .footer__link,
   .footer__consent {
     display: block;
     width: fit-content;
